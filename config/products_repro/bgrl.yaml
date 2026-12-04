@@ -1,0 +1,51 @@
+method: bgrl
+dataset: ogbn_products
+protocol: neighbor_sampled_approximate
+seed: 123
+device: cuda
+data_root: ./data
+out_dir: ./outputs
+experiment: products-bgrl-last
+tasks: [node_classification, community_detection]
+
+# Practical sampling-friendly adaptation. The original BGRL public repository
+# does not publish an ogbn-products recipe; the GraphMAE2 paper's adapted BGRL
+# products implementation is also not public.
+model:
+  encoder: graphsage
+  hidden_dim: 256
+  embed_dim: 256
+  num_layers: 3
+  dropout: 0.0
+
+method_cfg:
+  predictor_hidden_dim: 512
+  drop_edge_rates: [0.2, 0.3]
+  drop_feature_rates: [0.2, 0.1]
+  ema_beta: 0.99
+  ema_schedule: cosine
+
+training:
+  epochs: 20
+  batch_size: 1024
+  num_neighbors: [15, 10, 5]
+  num_workers: 4
+  lr: 0.001
+  weight_decay: 0.00001
+  scheduler: cosine
+  grad_clip: 1.0
+
+evaluation:
+  mode: layerwise_exact
+  batch_size: 2048
+  num_neighbors: [15, 10, 5]
+  linear_probe_max_iter: 1000
+  linear_probe_Cs: [0.1, 1.0, 10.0]
+  community_runs: 1
+  kmeans_batch_size: 8192
+  kmeans_n_init: 3
+
+paper_reference:
+  target_accuracy_percent: 78.59
+  source: GraphMAE2 paper table (adapted baseline)
+  protocol_note: Not the native PyG protocol; 82.37 in BGRL is full-label finetuning, not frozen linear evaluation.

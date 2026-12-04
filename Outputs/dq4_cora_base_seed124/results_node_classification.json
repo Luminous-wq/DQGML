@@ -1,0 +1,2554 @@
+{
+  "task": "node_classification",
+  "dataset": "cora",
+  "stats": {
+    "val_accuracy": {
+      "mean": 0.8405904059040591,
+      "std": 0.03527026758774473
+    },
+    "val_macro_f1": {
+      "mean": 0.8223966121434312,
+      "std": 0.04703935160634059
+    },
+    "val_micro_f1": {
+      "mean": 0.8405904059040591,
+      "std": 0.03527026758774473
+    },
+    "test_accuracy": {
+      "mean": 0.8335180055401661,
+      "std": 0.014792808609096503
+    },
+    "test_macro_f1": {
+      "mean": 0.818328171302959,
+      "std": 0.017817897981662934
+    },
+    "test_micro_f1": {
+      "mean": 0.8335180055401661,
+      "std": 0.014792808609096503
+    }
+  },
+  "evaluation_inference": {
+    "inference": "exact_full_graph",
+    "cpu_stitching": false,
+    "requested_keys": [
+      "Z",
+      "H",
+      "Rc",
+      "Rs",
+      "Pc",
+      "Ps"
+    ]
+  },
+  "runtime_profile": {
+    "schema_version": 1,
+    "device": "cuda",
+    "memory_semantics": "PyTorch CUDA allocator peaks only (torch.cuda.max_memory_*); excludes CUDA driver/context, other libraries, and total nvidia-smi process memory",
+    "cpu_memory_measured": false,
+    "phases": {
+      "training_preprocessing": {
+        "status": "complete",
+        "device": "cuda",
+        "wall_time_seconds": 6.641726940870285e-06,
+        "peak_cuda_allocated_bytes": 33810432,
+        "peak_cuda_allocated_mib": 32.244140625,
+        "peak_cuda_reserved_bytes": 54525952,
+        "peak_cuda_reserved_mib": 52.0,
+        "peak_cpu_memory_bytes": null,
+        "peak_cpu_memory_mib": null
+      },
+      "training_setup": {
+        "status": "complete",
+        "device": "cuda",
+        "wall_time_seconds": 0.0019966508261859417,
+        "peak_cuda_allocated_bytes": 61722112,
+        "peak_cuda_allocated_mib": 58.86279296875,
+        "peak_cuda_reserved_bytes": 81788928,
+        "peak_cuda_reserved_mib": 78.0,
+        "peak_cpu_memory_bytes": null,
+        "peak_cpu_memory_mib": null
+      },
+      "training_optimization": {
+        "status": "complete",
+        "device": "cuda",
+        "epochs": [
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 0,
+            "wall_time_seconds": 0.01211525034159422
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 1,
+            "wall_time_seconds": 0.010744820814579725
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 2,
+            "wall_time_seconds": 0.010431188624352217
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 3,
+            "wall_time_seconds": 0.010338712017983198
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 4,
+            "wall_time_seconds": 0.010368077084422112
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 5,
+            "wall_time_seconds": 0.010415279306471348
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 6,
+            "wall_time_seconds": 0.010302310809493065
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 7,
+            "wall_time_seconds": 0.010401047766208649
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 8,
+            "wall_time_seconds": 0.010298395995050669
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 9,
+            "wall_time_seconds": 0.010359541047364473
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 10,
+            "wall_time_seconds": 0.010429061949253082
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 11,
+            "wall_time_seconds": 0.010406936053186655
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 12,
+            "wall_time_seconds": 0.010387531016021967
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 13,
+            "wall_time_seconds": 0.010319121647626162
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 14,
+            "wall_time_seconds": 0.010335735976696014
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 15,
+            "wall_time_seconds": 0.010458274744451046
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 16,
+            "wall_time_seconds": 0.010394122917205095
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 17,
+            "wall_time_seconds": 0.01024762587621808
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 18,
+            "wall_time_seconds": 0.010292481165379286
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 19,
+            "wall_time_seconds": 0.01030910899862647
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 20,
+            "wall_time_seconds": 0.010376086924225092
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 21,
+            "wall_time_seconds": 0.010402705054730177
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 22,
+            "wall_time_seconds": 0.01040413836017251
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 23,
+            "wall_time_seconds": 0.010292279999703169
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 24,
+            "wall_time_seconds": 0.01037503406405449
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 25,
+            "wall_time_seconds": 0.010379654355347157
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 26,
+            "wall_time_seconds": 0.01044343039393425
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 27,
+            "wall_time_seconds": 0.010360218118876219
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 28,
+            "wall_time_seconds": 0.01036169333383441
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 29,
+            "wall_time_seconds": 0.010352199897170067
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 30,
+            "wall_time_seconds": 0.010472085792571306
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 31,
+            "wall_time_seconds": 0.010388229973614216
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 32,
+            "wall_time_seconds": 0.010495478753000498
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 33,
+            "wall_time_seconds": 0.010266475845128298
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 34,
+            "wall_time_seconds": 0.01034143939614296
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 35,
+            "wall_time_seconds": 0.010349120944738388
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 36,
+            "wall_time_seconds": 0.010372469201683998
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 37,
+            "wall_time_seconds": 0.010246267076581717
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 38,
+            "wall_time_seconds": 0.01027415506541729
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 39,
+            "wall_time_seconds": 0.01029882300645113
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 40,
+            "wall_time_seconds": 0.010429028887301683
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 41,
+            "wall_time_seconds": 0.01035678293555975
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 42,
+            "wall_time_seconds": 0.010354610159993172
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 43,
+            "wall_time_seconds": 0.01026415266096592
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 44,
+            "wall_time_seconds": 0.01025612186640501
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 45,
+            "wall_time_seconds": 0.010287747252732515
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 46,
+            "wall_time_seconds": 0.010368577670305967
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 47,
+            "wall_time_seconds": 0.010276985354721546
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 48,
+            "wall_time_seconds": 0.010306726209819317
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 49,
+            "wall_time_seconds": 0.010272429790347815
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 50,
+            "wall_time_seconds": 0.010335714090615511
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 51,
+            "wall_time_seconds": 0.010442634113132954
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 52,
+            "wall_time_seconds": 0.010418274905532598
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 53,
+            "wall_time_seconds": 0.010368394665420055
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 54,
+            "wall_time_seconds": 0.010488589759916067
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 55,
+            "wall_time_seconds": 0.010430457070469856
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 56,
+            "wall_time_seconds": 0.010537729598581791
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 57,
+            "wall_time_seconds": 0.010594755876809359
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 58,
+            "wall_time_seconds": 0.010357184801250696
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 59,
+            "wall_time_seconds": 0.010370721109211445
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 60,
+            "wall_time_seconds": 0.010381394997239113
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 61,
+            "wall_time_seconds": 0.01048942282795906
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 62,
+            "wall_time_seconds": 0.010572571773082018
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 63,
+            "wall_time_seconds": 0.01032778900116682
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 64,
+            "wall_time_seconds": 0.010313589125871658
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 65,
+            "wall_time_seconds": 0.010343115776777267
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 66,
+            "wall_time_seconds": 0.010456974618136883
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 67,
+            "wall_time_seconds": 0.010429425165057182
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 68,
+            "wall_time_seconds": 0.010344976093620062
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 69,
+            "wall_time_seconds": 0.010369879193603992
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 70,
+            "wall_time_seconds": 0.010421839077025652
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 71,
+            "wall_time_seconds": 0.010366799309849739
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 72,
+            "wall_time_seconds": 0.010441801976412535
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 73,
+            "wall_time_seconds": 0.010457735043019056
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 74,
+            "wall_time_seconds": 0.010316912084817886
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 75,
+            "wall_time_seconds": 0.010368645656853914
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 76,
+            "wall_time_seconds": 0.010257221758365631
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 77,
+            "wall_time_seconds": 0.01037014089524746
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 78,
+            "wall_time_seconds": 0.010349198710173368
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 79,
+            "wall_time_seconds": 0.010298565030097961
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 80,
+            "wall_time_seconds": 0.010451262351125479
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 81,
+            "wall_time_seconds": 0.010475270915776491
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 82,
+            "wall_time_seconds": 0.010375558864325285
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 83,
+            "wall_time_seconds": 0.010304978117346764
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 84,
+            "wall_time_seconds": 0.010355617851018906
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 85,
+            "wall_time_seconds": 0.010312600992619991
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 86,
+            "wall_time_seconds": 0.010399820283055305
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 87,
+            "wall_time_seconds": 0.010363139677792788
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 88,
+            "wall_time_seconds": 0.01032982673496008
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 89,
+            "wall_time_seconds": 0.01032823696732521
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 90,
+            "wall_time_seconds": 0.010415388736873865
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 91,
+            "wall_time_seconds": 0.010390749666839838
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 92,
+            "wall_time_seconds": 0.010432661045342684
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 93,
+            "wall_time_seconds": 0.010351160075515509
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 94,
+            "wall_time_seconds": 0.010301617905497551
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 95,
+            "wall_time_seconds": 0.010316648054867983
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 96,
+            "wall_time_seconds": 0.010377546306699514
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 97,
+            "wall_time_seconds": 0.010331044904887676
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 98,
+            "wall_time_seconds": 0.010315143037587404
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 99,
+            "wall_time_seconds": 0.010319475084543228
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 100,
+            "wall_time_seconds": 0.010496322065591812
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 101,
+            "wall_time_seconds": 0.010594617109745741
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 102,
+            "wall_time_seconds": 0.010449361987411976
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 103,
+            "wall_time_seconds": 0.010389814153313637
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 104,
+            "wall_time_seconds": 0.010437017772346735
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 105,
+            "wall_time_seconds": 0.010376238729804754
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 106,
+            "wall_time_seconds": 0.010519715957343578
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 107,
+            "wall_time_seconds": 0.010524510871618986
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 108,
+            "wall_time_seconds": 0.01033029891550541
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 109,
+            "wall_time_seconds": 0.010353932157158852
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 110,
+            "wall_time_seconds": 0.010414132382720709
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 111,
+            "wall_time_seconds": 0.01042548706755042
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 112,
+            "wall_time_seconds": 0.010567399207502604
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 113,
+            "wall_time_seconds": 0.010385040659457445
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 114,
+            "wall_time_seconds": 0.0103262928314507
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 115,
+            "wall_time_seconds": 0.010346642229706049
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 116,
+            "wall_time_seconds": 0.010433924850076437
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 117,
+            "wall_time_seconds": 0.010365623049438
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 118,
+            "wall_time_seconds": 0.010340441949665546
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 119,
+            "wall_time_seconds": 0.01035019801929593
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 120,
+            "wall_time_seconds": 0.010399602819234133
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 121,
+            "wall_time_seconds": 0.010530166327953339
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 122,
+            "wall_time_seconds": 0.010611906182020903
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 123,
+            "wall_time_seconds": 0.010386550333350897
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 124,
+            "wall_time_seconds": 0.01038574380800128
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 125,
+            "wall_time_seconds": 0.010478376876562834
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 126,
+            "wall_time_seconds": 0.010475845076143742
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 127,
+            "wall_time_seconds": 0.010424068197607994
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 128,
+            "wall_time_seconds": 0.010505321901291609
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 129,
+            "wall_time_seconds": 0.010438686236739159
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 130,
+            "wall_time_seconds": 0.010512735694646835
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 131,
+            "wall_time_seconds": 0.01045141601935029
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 132,
+            "wall_time_seconds": 0.010450688190758228
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 133,
+            "wall_time_seconds": 0.0103840921074152
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 134,
+            "wall_time_seconds": 0.010353609919548035
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 135,
+            "wall_time_seconds": 0.010364850983023643
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 136,
+            "wall_time_seconds": 0.010431687347590923
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 137,
+            "wall_time_seconds": 0.010310293640941381
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 138,
+            "wall_time_seconds": 0.010416796896606684
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 139,
+            "wall_time_seconds": 0.010431820061057806
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 140,
+            "wall_time_seconds": 0.010494174901396036
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 141,
+            "wall_time_seconds": 0.010450995992869139
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 142,
+            "wall_time_seconds": 0.010408473201096058
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 143,
+            "wall_time_seconds": 0.01035471772775054
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 144,
+            "wall_time_seconds": 0.010315812192857265
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 145,
+            "wall_time_seconds": 0.010338994208723307
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 146,
+            "wall_time_seconds": 0.01047044014558196
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 147,
+            "wall_time_seconds": 0.01029846491292119
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 148,
+            "wall_time_seconds": 0.010329480282962322
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 149,
+            "wall_time_seconds": 0.010354540776461363
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 150,
+            "wall_time_seconds": 0.010446850210428238
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 151,
+            "wall_time_seconds": 0.010412785224616528
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 152,
+            "wall_time_seconds": 0.010458800941705704
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 153,
+            "wall_time_seconds": 0.010361494030803442
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 154,
+            "wall_time_seconds": 0.01033938629552722
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 155,
+            "wall_time_seconds": 0.010388107970356941
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 156,
+            "wall_time_seconds": 0.010424857959151268
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 157,
+            "wall_time_seconds": 0.01039687404409051
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 158,
+            "wall_time_seconds": 0.01044846884906292
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 159,
+            "wall_time_seconds": 0.010385842062532902
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 160,
+            "wall_time_seconds": 0.010510982945561409
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 161,
+            "wall_time_seconds": 0.010366215370595455
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 162,
+            "wall_time_seconds": 0.010414525866508484
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 163,
+            "wall_time_seconds": 0.010380685795098543
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 164,
+            "wall_time_seconds": 0.010412308853119612
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 165,
+            "wall_time_seconds": 0.010391922201961279
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 166,
+            "wall_time_seconds": 0.0103854238986969
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 167,
+            "wall_time_seconds": 0.010314199607819319
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 168,
+            "wall_time_seconds": 0.010357972700148821
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 169,
+            "wall_time_seconds": 0.010358775034546852
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 170,
+            "wall_time_seconds": 0.010537054389715195
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 171,
+            "wall_time_seconds": 0.010399174876511097
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 172,
+            "wall_time_seconds": 0.01044544717296958
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 173,
+            "wall_time_seconds": 0.01036081975325942
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 174,
+            "wall_time_seconds": 0.010330050252377987
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 175,
+            "wall_time_seconds": 0.0103586888872087
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 176,
+            "wall_time_seconds": 0.01052034180611372
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 177,
+            "wall_time_seconds": 0.010359317064285278
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 178,
+            "wall_time_seconds": 0.010282550007104874
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 179,
+            "wall_time_seconds": 0.010324476286768913
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 180,
+            "wall_time_seconds": 0.010436117183417082
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 181,
+            "wall_time_seconds": 0.010377070866525173
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 182,
+            "wall_time_seconds": 0.010392255615442991
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 183,
+            "wall_time_seconds": 0.01032845489680767
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 184,
+            "wall_time_seconds": 0.010342265013605356
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 185,
+            "wall_time_seconds": 0.01037886692211032
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 186,
+            "wall_time_seconds": 0.010404183994978666
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 187,
+            "wall_time_seconds": 0.010387066286057234
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 188,
+            "wall_time_seconds": 0.010310428217053413
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 189,
+            "wall_time_seconds": 0.010329929180443287
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 190,
+            "wall_time_seconds": 0.010375089943408966
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 191,
+            "wall_time_seconds": 0.010442806873470545
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 192,
+            "wall_time_seconds": 0.010420078411698341
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 193,
+            "wall_time_seconds": 0.010379018262028694
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 194,
+            "wall_time_seconds": 0.010409034322947264
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 195,
+            "wall_time_seconds": 0.010384848807007074
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 196,
+            "wall_time_seconds": 0.01051335921511054
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 197,
+            "wall_time_seconds": 0.010357491672039032
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 198,
+            "wall_time_seconds": 0.010336845181882381
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 199,
+            "wall_time_seconds": 0.010473003145307302
+          }
+        ],
+        "wall_time_seconds": 2.0817214879207313,
+        "peak_cuda_allocated_bytes": 604358144,
+        "peak_cuda_allocated_mib": 576.36083984375,
+        "peak_cuda_reserved_bytes": 956301312,
+        "peak_cuda_reserved_mib": 912.0,
+        "peak_cpu_memory_bytes": null,
+        "peak_cpu_memory_mib": null
+      },
+      "training": {
+        "status": "complete",
+        "device": "cuda",
+        "wall_time_seconds": 2.083724780473858,
+        "components": [
+          "training_preprocessing",
+          "training_setup",
+          "training_optimization"
+        ],
+        "missing_components": [],
+        "peak_cuda_allocated_bytes": 604358144,
+        "peak_cuda_allocated_mib": 576.36083984375,
+        "peak_cuda_reserved_bytes": 956301312,
+        "peak_cuda_reserved_mib": 912.0,
+        "peak_cpu_memory_bytes": null,
+        "peak_cpu_memory_mib": null,
+        "epochs": [
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 0,
+            "wall_time_seconds": 0.01211525034159422
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 1,
+            "wall_time_seconds": 0.010744820814579725
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 2,
+            "wall_time_seconds": 0.010431188624352217
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 3,
+            "wall_time_seconds": 0.010338712017983198
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 4,
+            "wall_time_seconds": 0.010368077084422112
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 5,
+            "wall_time_seconds": 0.010415279306471348
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 6,
+            "wall_time_seconds": 0.010302310809493065
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 7,
+            "wall_time_seconds": 0.010401047766208649
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 8,
+            "wall_time_seconds": 0.010298395995050669
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 9,
+            "wall_time_seconds": 0.010359541047364473
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 10,
+            "wall_time_seconds": 0.010429061949253082
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 11,
+            "wall_time_seconds": 0.010406936053186655
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 12,
+            "wall_time_seconds": 0.010387531016021967
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 13,
+            "wall_time_seconds": 0.010319121647626162
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 14,
+            "wall_time_seconds": 0.010335735976696014
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 15,
+            "wall_time_seconds": 0.010458274744451046
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 16,
+            "wall_time_seconds": 0.010394122917205095
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 17,
+            "wall_time_seconds": 0.01024762587621808
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 18,
+            "wall_time_seconds": 0.010292481165379286
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 19,
+            "wall_time_seconds": 0.01030910899862647
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 20,
+            "wall_time_seconds": 0.010376086924225092
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 21,
+            "wall_time_seconds": 0.010402705054730177
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 22,
+            "wall_time_seconds": 0.01040413836017251
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 23,
+            "wall_time_seconds": 0.010292279999703169
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 24,
+            "wall_time_seconds": 0.01037503406405449
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 25,
+            "wall_time_seconds": 0.010379654355347157
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 26,
+            "wall_time_seconds": 0.01044343039393425
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 27,
+            "wall_time_seconds": 0.010360218118876219
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 28,
+            "wall_time_seconds": 0.01036169333383441
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 29,
+            "wall_time_seconds": 0.010352199897170067
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 30,
+            "wall_time_seconds": 0.010472085792571306
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 31,
+            "wall_time_seconds": 0.010388229973614216
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 32,
+            "wall_time_seconds": 0.010495478753000498
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 33,
+            "wall_time_seconds": 0.010266475845128298
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 34,
+            "wall_time_seconds": 0.01034143939614296
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 35,
+            "wall_time_seconds": 0.010349120944738388
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 36,
+            "wall_time_seconds": 0.010372469201683998
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 37,
+            "wall_time_seconds": 0.010246267076581717
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 38,
+            "wall_time_seconds": 0.01027415506541729
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 39,
+            "wall_time_seconds": 0.01029882300645113
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 40,
+            "wall_time_seconds": 0.010429028887301683
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 41,
+            "wall_time_seconds": 0.01035678293555975
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 42,
+            "wall_time_seconds": 0.010354610159993172
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 43,
+            "wall_time_seconds": 0.01026415266096592
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 44,
+            "wall_time_seconds": 0.01025612186640501
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 45,
+            "wall_time_seconds": 0.010287747252732515
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 46,
+            "wall_time_seconds": 0.010368577670305967
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 47,
+            "wall_time_seconds": 0.010276985354721546
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 48,
+            "wall_time_seconds": 0.010306726209819317
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 49,
+            "wall_time_seconds": 0.010272429790347815
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 50,
+            "wall_time_seconds": 0.010335714090615511
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 51,
+            "wall_time_seconds": 0.010442634113132954
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 52,
+            "wall_time_seconds": 0.010418274905532598
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 53,
+            "wall_time_seconds": 0.010368394665420055
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 54,
+            "wall_time_seconds": 0.010488589759916067
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 55,
+            "wall_time_seconds": 0.010430457070469856
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 56,
+            "wall_time_seconds": 0.010537729598581791
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 57,
+            "wall_time_seconds": 0.010594755876809359
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 58,
+            "wall_time_seconds": 0.010357184801250696
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 59,
+            "wall_time_seconds": 0.010370721109211445
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 60,
+            "wall_time_seconds": 0.010381394997239113
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 61,
+            "wall_time_seconds": 0.01048942282795906
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 62,
+            "wall_time_seconds": 0.010572571773082018
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 63,
+            "wall_time_seconds": 0.01032778900116682
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 64,
+            "wall_time_seconds": 0.010313589125871658
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 65,
+            "wall_time_seconds": 0.010343115776777267
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 66,
+            "wall_time_seconds": 0.010456974618136883
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 67,
+            "wall_time_seconds": 0.010429425165057182
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 68,
+            "wall_time_seconds": 0.010344976093620062
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 69,
+            "wall_time_seconds": 0.010369879193603992
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 70,
+            "wall_time_seconds": 0.010421839077025652
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 71,
+            "wall_time_seconds": 0.010366799309849739
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 72,
+            "wall_time_seconds": 0.010441801976412535
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 73,
+            "wall_time_seconds": 0.010457735043019056
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 74,
+            "wall_time_seconds": 0.010316912084817886
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 75,
+            "wall_time_seconds": 0.010368645656853914
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 76,
+            "wall_time_seconds": 0.010257221758365631
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 77,
+            "wall_time_seconds": 0.01037014089524746
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 78,
+            "wall_time_seconds": 0.010349198710173368
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 79,
+            "wall_time_seconds": 0.010298565030097961
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 80,
+            "wall_time_seconds": 0.010451262351125479
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 81,
+            "wall_time_seconds": 0.010475270915776491
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 82,
+            "wall_time_seconds": 0.010375558864325285
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 83,
+            "wall_time_seconds": 0.010304978117346764
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 84,
+            "wall_time_seconds": 0.010355617851018906
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 85,
+            "wall_time_seconds": 0.010312600992619991
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 86,
+            "wall_time_seconds": 0.010399820283055305
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 87,
+            "wall_time_seconds": 0.010363139677792788
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 88,
+            "wall_time_seconds": 0.01032982673496008
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 89,
+            "wall_time_seconds": 0.01032823696732521
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 90,
+            "wall_time_seconds": 0.010415388736873865
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 91,
+            "wall_time_seconds": 0.010390749666839838
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 92,
+            "wall_time_seconds": 0.010432661045342684
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 93,
+            "wall_time_seconds": 0.010351160075515509
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 94,
+            "wall_time_seconds": 0.010301617905497551
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 95,
+            "wall_time_seconds": 0.010316648054867983
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 96,
+            "wall_time_seconds": 0.010377546306699514
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 97,
+            "wall_time_seconds": 0.010331044904887676
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 98,
+            "wall_time_seconds": 0.010315143037587404
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 99,
+            "wall_time_seconds": 0.010319475084543228
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 100,
+            "wall_time_seconds": 0.010496322065591812
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 101,
+            "wall_time_seconds": 0.010594617109745741
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 102,
+            "wall_time_seconds": 0.010449361987411976
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 103,
+            "wall_time_seconds": 0.010389814153313637
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 104,
+            "wall_time_seconds": 0.010437017772346735
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 105,
+            "wall_time_seconds": 0.010376238729804754
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 106,
+            "wall_time_seconds": 0.010519715957343578
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 107,
+            "wall_time_seconds": 0.010524510871618986
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 108,
+            "wall_time_seconds": 0.01033029891550541
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 109,
+            "wall_time_seconds": 0.010353932157158852
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 110,
+            "wall_time_seconds": 0.010414132382720709
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 111,
+            "wall_time_seconds": 0.01042548706755042
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 112,
+            "wall_time_seconds": 0.010567399207502604
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 113,
+            "wall_time_seconds": 0.010385040659457445
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 114,
+            "wall_time_seconds": 0.0103262928314507
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 115,
+            "wall_time_seconds": 0.010346642229706049
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 116,
+            "wall_time_seconds": 0.010433924850076437
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 117,
+            "wall_time_seconds": 0.010365623049438
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 118,
+            "wall_time_seconds": 0.010340441949665546
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 119,
+            "wall_time_seconds": 0.01035019801929593
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 120,
+            "wall_time_seconds": 0.010399602819234133
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 121,
+            "wall_time_seconds": 0.010530166327953339
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 122,
+            "wall_time_seconds": 0.010611906182020903
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 123,
+            "wall_time_seconds": 0.010386550333350897
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 124,
+            "wall_time_seconds": 0.01038574380800128
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 125,
+            "wall_time_seconds": 0.010478376876562834
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 126,
+            "wall_time_seconds": 0.010475845076143742
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 127,
+            "wall_time_seconds": 0.010424068197607994
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 128,
+            "wall_time_seconds": 0.010505321901291609
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 129,
+            "wall_time_seconds": 0.010438686236739159
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 130,
+            "wall_time_seconds": 0.010512735694646835
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 131,
+            "wall_time_seconds": 0.01045141601935029
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 132,
+            "wall_time_seconds": 0.010450688190758228
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 133,
+            "wall_time_seconds": 0.0103840921074152
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 134,
+            "wall_time_seconds": 0.010353609919548035
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 135,
+            "wall_time_seconds": 0.010364850983023643
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 136,
+            "wall_time_seconds": 0.010431687347590923
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 137,
+            "wall_time_seconds": 0.010310293640941381
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 138,
+            "wall_time_seconds": 0.010416796896606684
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 139,
+            "wall_time_seconds": 0.010431820061057806
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 140,
+            "wall_time_seconds": 0.010494174901396036
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 141,
+            "wall_time_seconds": 0.010450995992869139
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 142,
+            "wall_time_seconds": 0.010408473201096058
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 143,
+            "wall_time_seconds": 0.01035471772775054
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 144,
+            "wall_time_seconds": 0.010315812192857265
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 145,
+            "wall_time_seconds": 0.010338994208723307
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 146,
+            "wall_time_seconds": 0.01047044014558196
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 147,
+            "wall_time_seconds": 0.01029846491292119
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 148,
+            "wall_time_seconds": 0.010329480282962322
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 149,
+            "wall_time_seconds": 0.010354540776461363
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 150,
+            "wall_time_seconds": 0.010446850210428238
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 151,
+            "wall_time_seconds": 0.010412785224616528
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 152,
+            "wall_time_seconds": 0.010458800941705704
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 153,
+            "wall_time_seconds": 0.010361494030803442
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 154,
+            "wall_time_seconds": 0.01033938629552722
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 155,
+            "wall_time_seconds": 0.010388107970356941
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 156,
+            "wall_time_seconds": 0.010424857959151268
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 157,
+            "wall_time_seconds": 0.01039687404409051
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 158,
+            "wall_time_seconds": 0.01044846884906292
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 159,
+            "wall_time_seconds": 0.010385842062532902
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 160,
+            "wall_time_seconds": 0.010510982945561409
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 161,
+            "wall_time_seconds": 0.010366215370595455
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 162,
+            "wall_time_seconds": 0.010414525866508484
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 163,
+            "wall_time_seconds": 0.010380685795098543
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 164,
+            "wall_time_seconds": 0.010412308853119612
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 165,
+            "wall_time_seconds": 0.010391922201961279
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 166,
+            "wall_time_seconds": 0.0103854238986969
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 167,
+            "wall_time_seconds": 0.010314199607819319
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 168,
+            "wall_time_seconds": 0.010357972700148821
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 169,
+            "wall_time_seconds": 0.010358775034546852
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 170,
+            "wall_time_seconds": 0.010537054389715195
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 171,
+            "wall_time_seconds": 0.010399174876511097
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 172,
+            "wall_time_seconds": 0.01044544717296958
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 173,
+            "wall_time_seconds": 0.01036081975325942
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 174,
+            "wall_time_seconds": 0.010330050252377987
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 175,
+            "wall_time_seconds": 0.0103586888872087
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 176,
+            "wall_time_seconds": 0.01052034180611372
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 177,
+            "wall_time_seconds": 0.010359317064285278
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 178,
+            "wall_time_seconds": 0.010282550007104874
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 179,
+            "wall_time_seconds": 0.010324476286768913
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 180,
+            "wall_time_seconds": 0.010436117183417082
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 181,
+            "wall_time_seconds": 0.010377070866525173
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 182,
+            "wall_time_seconds": 0.010392255615442991
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 183,
+            "wall_time_seconds": 0.01032845489680767
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 184,
+            "wall_time_seconds": 0.010342265013605356
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 185,
+            "wall_time_seconds": 0.01037886692211032
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 186,
+            "wall_time_seconds": 0.010404183994978666
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 187,
+            "wall_time_seconds": 0.010387066286057234
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 188,
+            "wall_time_seconds": 0.010310428217053413
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 189,
+            "wall_time_seconds": 0.010329929180443287
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 190,
+            "wall_time_seconds": 0.010375089943408966
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 191,
+            "wall_time_seconds": 0.010442806873470545
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 192,
+            "wall_time_seconds": 0.010420078411698341
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 193,
+            "wall_time_seconds": 0.010379018262028694
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 194,
+            "wall_time_seconds": 0.010409034322947264
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 195,
+            "wall_time_seconds": 0.010384848807007074
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 196,
+            "wall_time_seconds": 0.01051335921511054
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 197,
+            "wall_time_seconds": 0.010357491672039032
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 198,
+            "wall_time_seconds": 0.010336845181882381
+          },
+          {
+            "status": "complete",
+            "device": "cuda",
+            "epoch": 199,
+            "wall_time_seconds": 0.010473003145307302
+          }
+        ]
+      },
+      "inference": {
+        "status": "complete",
+        "device": "cuda",
+        "shared_embedding_cache": true,
+        "wall_time_seconds": 0.002307700924575329,
+        "peak_cuda_allocated_bytes": 340018176,
+        "peak_cuda_allocated_mib": 324.2666015625,
+        "peak_cuda_reserved_bytes": 369098752,
+        "peak_cuda_reserved_mib": 352.0,
+        "peak_cpu_memory_bytes": null,
+        "peak_cpu_memory_mib": null,
+        "inference": "exact_full_graph",
+        "cpu_stitching": false,
+        "requested_keys": [
+          "Z",
+          "H",
+          "Rc",
+          "Rs",
+          "Pc",
+          "Ps"
+        ]
+      },
+      "downstream/node_classification": {
+        "status": "complete",
+        "device": "cuda",
+        "wall_time_seconds": 0.15255362587049603,
+        "peak_cuda_allocated_bytes": 97806336,
+        "peak_cuda_allocated_mib": 93.275390625,
+        "peak_cuda_reserved_bytes": 369098752,
+        "peak_cuda_reserved_mib": 352.0,
+        "peak_cpu_memory_bytes": null,
+        "peak_cpu_memory_mib": null
+      },
+      "downstream/community_detection": {
+        "status": "complete",
+        "device": "cuda",
+        "wall_time_seconds": 0.5943395388312638,
+        "peak_cuda_allocated_bytes": 82083840,
+        "peak_cuda_allocated_mib": 78.28125,
+        "peak_cuda_reserved_bytes": 369098752,
+        "peak_cuda_reserved_mib": 352.0,
+        "peak_cpu_memory_bytes": null,
+        "peak_cpu_memory_mib": null
+      }
+    },
+    "runner": "DQ3",
+    "seed": 124,
+    "experiment": "dq4_cora_base_seed124",
+    "checkpoint_only": false,
+    "no_eval": false,
+    "end_to_end_wall_time_seconds": 2.909102614969015
+  }
+}

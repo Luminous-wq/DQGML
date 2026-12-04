@@ -1,0 +1,136 @@
+# =====================================================================
+# GMCL -- Memory-as-Feature-Generator configuration
+# =====================================================================
+# Override from the CLI with --cfg key=value (see train.py / evaluate.py).
+
+seed: 123
+seed_offsets: [0]
+device: cuda                 # cuda | cpu
+experiment: Citeseer-gat-h-3 # name used for checkpoints / logs
+out_dir: ./outputs
+method: gmcl                # gmcl | grace | graphmae | graphmae2 | bgrl | mvgrl
+
+# ---- Data ----
+dataset: citeseer               # cora | citeseer | pubmed | dblp | acm | amazon_* | ogbn_*
+data_root: ./data
+label_rate: 0.1             # labelled fraction when no public split exists
+link_train_frac: 0.85
+
+# ---- Task ----
+task: node_classification   # used by train.py / evaluate.py
+tasks: node_classification, community_detection  # used by multi-task experimental entrypoints
+
+# ---- Encoder ----
+encoder: gat                # gcn | gat | gin | graphsage
+num_features: null          # auto-filled from dataset
+hidden_dim: 512
+embed_dim: 256
+num_layers: 3
+dropout: 0.3
+
+# Feature-less link-prediction datasets use a learnable node embedding in the
+# experimental large-graph models. The baseline implementations require x.
+node_emb_dim: 64
+
+# ---- Dual prototype memory ----
+prototype_num: 32
+prototype_init: kmeans      # random | kmeans
+kmeans_iters: 10
+tau: 0.3
+
+fusion: residual
+lambda_ssl_h: 1.0
+lambda_proto: 0.02
+student_tau: 0.2
+sinkhorn_epsilon: 0.5
+sinkhorn_iters: 10
+# ---- GMCL loss ----
+lambda_orth: 0.0
+lambda_balance: 0.0
+lambda_remask: 0.0
+# ---- EMA target encoder ----
+ema_beta: 0.996
+
+# ---- Augmentation: two tensor views (online A / target B) ----
+augment:
+  node_mask_rate: 0.0
+  edge_drop_rate: 0.2
+  feature_mask_rate: 0.2
+  view_b:
+    node_mask_rate: 0.0
+    edge_drop_rate: 0.1
+    feature_mask_rate: 0.1
+
+# ---- Training ----
+epochs: 250
+lr: 0.001
+weight_decay: 0.00001
+optimizer: adamw            # adam | adamw
+scheduler: cosine           # none | cosine | step
+lr_step_size: 100
+lr_gamma: 0.5
+grad_clip: 0.0
+
+# ---- Evaluation / reproducibility ----
+force_random_split: true
+eval_runs: 3
+log_every: 10
+save_ckpt: true
+eval_embedding: h           # h | z | concat
+
+# ---- Mini-batch (experimental large-graph entrypoints) ----
+minibatch:
+  batch_size: 0
+  num_neighbors: [15, 10, 5]
+  num_workers: 2
+  shuffle: true
+  eval_batch_size: 8192
+  eval_num_neighbors: [-1, -1, -1]
+
+# =====================================================================
+# Baselines
+# =====================================================================
+baselines:
+  grace:
+    tau: 0.4
+    drop_edge_rate: 0.2
+    drop_feat_rate: 0.3
+    random_aug: true
+    aug_lo: 0.2
+    aug_hi: 0.8
+    batch_threshold: 5000
+    neg_batch_size: 4096
+
+  graphmae:
+    mask_rate: 0.5
+    replace_rate: 0.0
+    remask_rate: 0.5
+    alpha: 3
+    decoder_layers: 1
+
+  graphmae2:
+    mask_rate: 0.5
+    remask_rates: [0.2, 0.4, 0.6]
+    alpha: 3
+    lambda_lfp: 1.0
+    decoder_layers: 1
+
+  bgrl:
+    drop_edge_rate_1: 0.2
+    drop_edge_rate_2: 0.1
+    drop_feat_rate_1: 0.2
+    drop_feat_rate_2: 0.1
+    predictor_hidden_dim: 256
+    dropout: 0.0
+    ema_beta: 0.99
+    cosine_schedule: true
+
+  mvgrl:
+    ppr_alpha: 0.2
+    ppr_topk: 128
+    ppr_max_nodes: 5000      # exact GDC PPR guard; Cora/CiteSeer fit
+    num_layers: 1
+    dropout: 0.0
+
+tsne_sample_rate: 1.0
+tsne_perplexity: 50

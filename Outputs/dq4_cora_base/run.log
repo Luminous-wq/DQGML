@@ -1,0 +1,416 @@
+[2026-07-22 09:43:10][INFO] config: {'seed': 123, 'seed_offsets': [0, 1, 2, 3, 4], 'device': 'cuda', 'experiment': 'dq4_cora_base', 'out_dir': './outputs', 'method': 'gmcl', 'dataset': 'cora', 'data_root': './data', 'tasks': ['node_classification', 'community_detection'], 'force_random_split': True, 'label_rate': 0.1, 'eval_runs': 5, 'eval_embedding': 'h', 'kmeans_n_init': 20, 'encoder': 'gat', 'num_features': None, 'hidden_dim': 256, 'embed_dim': 128, 'num_layers': 2, 'dropout': 0.2, 'prototype_num': 32, 'prototype_init': 'random', 'kmeans_iters': 100, 'tau': 0.5, 'student_tau': 0.2, 'sinkhorn_epsilon': 0.05, 'sinkhorn_iters': 10, 'struct_query': 'highpass', 'struct_multihop': 2, 'struct_add_cc': False, 'fusion': 'residual', 'lambda_ssl_h': 1.0, 'lambda_proto': 0.02, 'lambda_orth': 0.0, 'lambda_balance': 0.0, 'lambda_remask': 0.0, 'remask_views': 4, 'remask_rate': 0.3, 'ema_beta': 0.996, 'augment': {'node_mask_rate': 0.0, 'edge_drop_rate': 0.2, 'feature_mask_rate': 0.2, 'view_b': {'node_mask_rate': 0.0, 'edge_drop_rate': 0.1, 'feature_mask_rate': 0.1}}, 'epochs': 200, 'lr': 0.001, 'weight_decay': 1e-05, 'optimizer': 'adamw', 'scheduler': 'cosine', 'lr_step_size': 100, 'lr_gamma': 0.5, 'grad_clip': 1.0, 'log_every': 10, 'save_ckpt': False, 'eval_every': 0, 'minibatch': {'batch_size': 0, 'num_neighbors': [15, 10], 'num_workers': 0, 'shuffle': True, 'eval_batch_size': 4096, 'eval_num_neighbors': [-1, -1]}}
+[2026-07-22 09:43:10][INFO] multi-seed sweep: base_seed=123 offsets=[0, 1, 2, 3, 4] seeds=[123, 124, 125, 126, 127]  (single run when offsets=[0])
+[2026-07-22 09:43:10][INFO] dataset=cora  N=2708  E=10556  F=1433  classes=7  device=cuda
+[2026-07-22 09:43:10][INFO] node_classification split source: random  (force_random_split=True); masks are identical across all seeds
+[2026-07-22 09:43:10][INFO] ===== [1/5] seed=123 (base 123 + 0) =====
+[2026-07-22 09:43:10][INFO] GMCL3 built (6,547,588 params); encoder=gat d=128 K=32 tau=0.5 student_tau=0.2 sinkhorn=(eps=0.05,iters=10) fusion=residual lambda_ssl_h=1.0 lambda_proto=0.02 lambda_orth=0.0 ema_beta=0.996
+[2026-07-22 09:43:10][INFO]   [re-mask] views=4 rate=0.3 lambda_remask=0.0
+[2026-07-22 09:43:10][INFO]   [struct_query] mode=highpass multihop=2 add_cc=False
+[2026-07-22 09:43:11][INFO] [epoch   0] total=2.0739 ssl_z=0.0000 ssl_h=2.0546 proto=0.9660 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:11][INFO]   [diag   0] mean(g_c)=0.521 mean(g_s)=0.502 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.830 (norm=2.830) corr(Qc,Qs)=0.491 agree(Pc,Ps)=0.039 eff(Mc,Ms)=16.2,28.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.729,0.686 student_MI(c,s)=0.022,0.026 student_H(c,s)=0.974,0.974 intra(c,s)=0.0079,0.0087 res_ratio(c,s)=0.000,0.000
+[2026-07-22 09:43:11][INFO] [epoch  10] total=1.1636 ssl_z=0.0000 ssl_h=1.1434 proto=1.0083 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:11][INFO]   [diag  10] mean(g_c)=0.504 mean(g_s)=0.473 H(Pc)=3.455 H(Ps)=3.451 ||Mc Ms^T||_F=2.860 (norm=2.811) corr(Qc,Qs)=0.335 agree(Pc,Ps)=0.013 eff(Mc,Ms)=2.8,8.4 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.727,0.681 student_MI(c,s)=0.003,0.024 student_H(c,s)=0.985,0.975 intra(c,s)=0.0084,0.0091 res_ratio(c,s)=0.097,0.095
+[2026-07-22 09:43:11][INFO] [epoch  20] total=1.0785 ssl_z=0.0000 ssl_h=1.0585 proto=1.0013 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:11][INFO]   [diag  20] mean(g_c)=0.494 mean(g_s)=0.475 H(Pc)=3.451 H(Ps)=3.452 ||Mc Ms^T||_F=2.849 (norm=2.825) corr(Qc,Qs)=0.370 agree(Pc,Ps)=0.035 eff(Mc,Ms)=4.4,12.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.723,0.678 student_MI(c,s)=0.014,0.023 student_H(c,s)=0.975,0.976 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.083,0.085
+[2026-07-22 09:43:11][INFO] [epoch  30] total=0.7812 ssl_z=0.0000 ssl_h=0.7613 proto=0.9913 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:11][INFO]   [diag  30] mean(g_c)=0.511 mean(g_s)=0.493 H(Pc)=3.453 H(Ps)=3.452 ||Mc Ms^T||_F=2.864 (norm=2.825) corr(Qc,Qs)=0.401 agree(Pc,Ps)=0.043 eff(Mc,Ms)=12.6,23.5 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.749,0.685 student_MI(c,s)=0.020,0.023 student_H(c,s)=0.977,0.976 intra(c,s)=0.0081,0.0087 res_ratio(c,s)=0.103,0.105
+[2026-07-22 09:43:11][INFO] [epoch  40] total=0.7614 ssl_z=0.0000 ssl_h=0.7417 proto=0.9827 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:11][INFO]   [diag  40] mean(g_c)=0.510 mean(g_s)=0.495 H(Pc)=3.452 H(Ps)=3.451 ||Mc Ms^T||_F=2.860 (norm=2.834) corr(Qc,Qs)=0.413 agree(Pc,Ps)=0.044 eff(Mc,Ms)=12.9,26.4 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.739,0.681 student_MI(c,s)=0.022,0.026 student_H(c,s)=0.976,0.974 intra(c,s)=0.0081,0.0086 res_ratio(c,s)=0.092,0.094
+[2026-07-22 09:43:11][INFO] [epoch  50] total=0.6360 ssl_z=0.0000 ssl_h=0.6164 proto=0.9774 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:11][INFO]   [diag  50] mean(g_c)=0.511 mean(g_s)=0.496 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.860 (norm=2.839) corr(Qc,Qs)=0.419 agree(Pc,Ps)=0.041 eff(Mc,Ms)=15.5,26.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.748,0.688 student_MI(c,s)=0.023,0.026 student_H(c,s)=0.974,0.974 intra(c,s)=0.0081,0.0087 res_ratio(c,s)=0.088,0.091
+[2026-07-22 09:43:11][INFO] [epoch  60] total=0.5060 ssl_z=0.0000 ssl_h=0.4866 proto=0.9706 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:11][INFO]   [diag  60] mean(g_c)=0.507 mean(g_s)=0.492 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.859 (norm=2.844) corr(Qc,Qs)=0.413 agree(Pc,Ps)=0.036 eff(Mc,Ms)=19.2,26.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.760,0.685 student_MI(c,s)=0.024,0.026 student_H(c,s)=0.974,0.973 intra(c,s)=0.0081,0.0087 res_ratio(c,s)=0.080,0.081
+[2026-07-22 09:43:11][INFO] [epoch  70] total=0.5291 ssl_z=0.0000 ssl_h=0.5098 proto=0.9650 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:11][INFO]   [diag  70] mean(g_c)=0.507 mean(g_s)=0.492 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.855 (norm=2.850) corr(Qc,Qs)=0.407 agree(Pc,Ps)=0.035 eff(Mc,Ms)=16.6,26.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.744,0.680 student_MI(c,s)=0.025,0.027 student_H(c,s)=0.973,0.973 intra(c,s)=0.0082,0.0088 res_ratio(c,s)=0.070,0.072
+[2026-07-22 09:43:12][INFO] [epoch  80] total=0.4438 ssl_z=0.0000 ssl_h=0.4246 proto=0.9606 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:12][INFO]   [diag  80] mean(g_c)=0.505 mean(g_s)=0.493 H(Pc)=3.450 H(Ps)=3.451 ||Mc Ms^T||_F=2.856 (norm=2.853) corr(Qc,Qs)=0.429 agree(Pc,Ps)=0.033 eff(Mc,Ms)=16.9,24.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.755,0.686 student_MI(c,s)=0.025,0.027 student_H(c,s)=0.972,0.973 intra(c,s)=0.0082,0.0089 res_ratio(c,s)=0.068,0.069
+[2026-07-22 09:43:12][INFO] [epoch  90] total=0.4923 ssl_z=0.0000 ssl_h=0.4732 proto=0.9568 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:12][INFO]   [diag  90] mean(g_c)=0.502 mean(g_s)=0.493 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.858 (norm=2.855) corr(Qc,Qs)=0.414 agree(Pc,Ps)=0.029 eff(Mc,Ms)=17.5,23.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.740,0.684 student_MI(c,s)=0.025,0.026 student_H(c,s)=0.973,0.974 intra(c,s)=0.0083,0.0089 res_ratio(c,s)=0.067,0.069
+[2026-07-22 09:43:12][INFO] [epoch 100] total=0.4389 ssl_z=0.0000 ssl_h=0.4199 proto=0.9541 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:12][INFO]   [diag 100] mean(g_c)=0.501 mean(g_s)=0.494 H(Pc)=3.450 H(Ps)=3.452 ||Mc Ms^T||_F=2.859 (norm=2.856) corr(Qc,Qs)=0.416 agree(Pc,Ps)=0.033 eff(Mc,Ms)=16.3,24.9 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.745,0.684 student_MI(c,s)=0.027,0.025 student_H(c,s)=0.971,0.975 intra(c,s)=0.0083,0.0089 res_ratio(c,s)=0.066,0.068
+[2026-07-22 09:43:12][INFO] [epoch 110] total=0.3837 ssl_z=0.0000 ssl_h=0.3648 proto=0.9481 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:12][INFO]   [diag 110] mean(g_c)=0.502 mean(g_s)=0.490 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.861 (norm=2.858) corr(Qc,Qs)=0.420 agree(Pc,Ps)=0.034 eff(Mc,Ms)=15.0,25.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.744,0.687 student_MI(c,s)=0.028,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0083,0.0089 res_ratio(c,s)=0.067,0.069
+[2026-07-22 09:43:12][INFO] [epoch 120] total=0.3589 ssl_z=0.0000 ssl_h=0.3400 proto=0.9464 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:12][INFO]   [diag 120] mean(g_c)=0.503 mean(g_s)=0.489 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.862 (norm=2.859) corr(Qc,Qs)=0.416 agree(Pc,Ps)=0.032 eff(Mc,Ms)=16.0,23.5 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.743,0.692 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.067,0.068
+[2026-07-22 09:43:12][INFO] [epoch 130] total=0.3834 ssl_z=0.0000 ssl_h=0.3646 proto=0.9430 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:12][INFO]   [diag 130] mean(g_c)=0.501 mean(g_s)=0.491 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.865 (norm=2.859) corr(Qc,Qs)=0.403 agree(Pc,Ps)=0.041 eff(Mc,Ms)=16.3,23.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.733,0.690 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.970,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.069,0.071
+[2026-07-22 09:43:12][INFO] [epoch 140] total=0.3600 ssl_z=0.0000 ssl_h=0.3412 proto=0.9409 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:12][INFO]   [diag 140] mean(g_c)=0.502 mean(g_s)=0.492 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.866 (norm=2.861) corr(Qc,Qs)=0.416 agree(Pc,Ps)=0.032 eff(Mc,Ms)=16.4,24.9 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.732,0.688 student_MI(c,s)=0.030,0.027 student_H(c,s)=0.968,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.069,0.071
+[2026-07-22 09:43:12][INFO] [epoch 150] total=0.3535 ssl_z=0.0000 ssl_h=0.3347 proto=0.9382 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:12][INFO]   [diag 150] mean(g_c)=0.501 mean(g_s)=0.491 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.867 (norm=2.861) corr(Qc,Qs)=0.421 agree(Pc,Ps)=0.037 eff(Mc,Ms)=17.1,25.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.727,0.683 student_MI(c,s)=0.030,0.027 student_H(c,s)=0.968,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.071,0.072
+[2026-07-22 09:43:12][INFO] [epoch 160] total=0.3639 ssl_z=0.0000 ssl_h=0.3452 proto=0.9364 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:12][INFO]   [diag 160] mean(g_c)=0.503 mean(g_s)=0.492 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.868 (norm=2.861) corr(Qc,Qs)=0.416 agree(Pc,Ps)=0.031 eff(Mc,Ms)=19.3,24.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.722,0.682 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.071,0.073
+[2026-07-22 09:43:12][INFO] [epoch 170] total=0.3329 ssl_z=0.0000 ssl_h=0.3142 proto=0.9347 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:12][INFO]   [diag 170] mean(g_c)=0.503 mean(g_s)=0.492 H(Pc)=3.449 H(Ps)=3.450 ||Mc Ms^T||_F=2.869 (norm=2.862) corr(Qc,Qs)=0.413 agree(Pc,Ps)=0.031 eff(Mc,Ms)=17.2,23.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.721,0.687 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.072,0.073
+[2026-07-22 09:43:13][INFO] [epoch 180] total=0.3522 ssl_z=0.0000 ssl_h=0.3335 proto=0.9339 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:13][INFO]   [diag 180] mean(g_c)=0.501 mean(g_s)=0.496 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.869 (norm=2.862) corr(Qc,Qs)=0.432 agree(Pc,Ps)=0.026 eff(Mc,Ms)=18.4,25.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.716,0.688 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.072,0.074
+[2026-07-22 09:43:13][INFO] [epoch 190] total=0.3544 ssl_z=0.0000 ssl_h=0.3358 proto=0.9285 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:13][INFO]   [diag 190] mean(g_c)=0.501 mean(g_s)=0.491 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.869 (norm=2.862) corr(Qc,Qs)=0.413 agree(Pc,Ps)=0.032 eff(Mc,Ms)=16.5,24.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.707,0.682 student_MI(c,s)=0.030,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.072,0.073
+[2026-07-22 09:43:13][INFO] [epoch 199] total=0.3454 ssl_z=0.0000 ssl_h=0.3267 proto=0.9322 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:43:13][INFO]   [diag 199] mean(g_c)=0.503 mean(g_s)=0.492 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.869 (norm=2.862) corr(Qc,Qs)=0.408 agree(Pc,Ps)=0.026 eff(Mc,Ms)=16.7,25.0 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.714,0.684 student_MI(c,s)=0.030,0.027 student_H(c,s)=0.968,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.072,0.074
+[2026-07-22 09:43:13][INFO] [profile:training_optimization] status=complete wall=2.286s peak_cuda_allocated=576.33MiB peak_cuda_reserved=840.00MiB
+[2026-07-22 09:43:13][INFO] [profile:training] status=complete wall=2.288s peak_cuda_allocated=576.33MiB peak_cuda_reserved=840.00MiB
+[2026-07-22 09:43:13][INFO] pretraining finished (seed=123).
+[2026-07-22 09:43:13][INFO] saved runtime profile -> ./outputs/dq4_cora_base_seed123/runtime_profile.json
+[2026-07-22 09:46:04][INFO] config: {'seed': 123, 'seed_offsets': [0, 1, 2, 3, 4], 'device': 'cuda', 'experiment': 'dq4_cora_base', 'out_dir': './outputs', 'method': 'gmcl', 'dataset': 'cora', 'data_root': './data', 'tasks': ['node_classification', 'community_detection'], 'force_random_split': True, 'label_rate': 0.1, 'eval_runs': 5, 'eval_embedding': 'h', 'kmeans_n_init': 20, 'encoder': 'gat', 'num_features': None, 'hidden_dim': 256, 'embed_dim': 128, 'num_layers': 2, 'dropout': 0.2, 'prototype_num': 32, 'prototype_init': 'random', 'kmeans_iters': 100, 'tau': 0.5, 'student_tau': 0.2, 'sinkhorn_epsilon': 0.05, 'sinkhorn_iters': 10, 'struct_query': 'highpass', 'struct_multihop': 2, 'struct_add_cc': False, 'fusion': 'residual', 'lambda_ssl_h': 1.0, 'lambda_proto': 0.02, 'lambda_orth': 0.0, 'lambda_balance': 0.0, 'lambda_remask': 0.0, 'remask_views': 4, 'remask_rate': 0.3, 'ema_beta': 0.996, 'augment': {'node_mask_rate': 0.0, 'edge_drop_rate': 0.2, 'feature_mask_rate': 0.2, 'view_b': {'node_mask_rate': 0.0, 'edge_drop_rate': 0.1, 'feature_mask_rate': 0.1}}, 'epochs': 200, 'lr': 0.001, 'weight_decay': 1e-05, 'optimizer': 'adamw', 'scheduler': 'cosine', 'lr_step_size': 100, 'lr_gamma': 0.5, 'grad_clip': 1.0, 'log_every': 10, 'save_ckpt': False, 'eval_every': 0, 'minibatch': {'batch_size': 0, 'num_neighbors': [15, 10], 'num_workers': 0, 'shuffle': True, 'eval_batch_size': 4096, 'eval_num_neighbors': [-1, -1]}}
+[2026-07-22 09:46:04][INFO] multi-seed sweep: base_seed=123 offsets=[0, 1, 2, 3, 4] seeds=[123, 124, 125, 126, 127]  (single run when offsets=[0])
+[2026-07-22 09:46:04][INFO] dataset=cora  N=2708  E=10556  F=1433  classes=7  device=cuda
+[2026-07-22 09:46:04][INFO] node_classification split source: random  (force_random_split=True); masks are identical across all seeds
+[2026-07-22 09:46:04][INFO] ===== [1/5] seed=123 (base 123 + 0) =====
+[2026-07-22 09:46:04][INFO] GMCL3 built (6,547,588 params); encoder=gat d=128 K=32 tau=0.5 student_tau=0.2 sinkhorn=(eps=0.05,iters=10) fusion=residual lambda_ssl_h=1.0 lambda_proto=0.02 lambda_orth=0.0 ema_beta=0.996
+[2026-07-22 09:46:04][INFO]   [re-mask] views=4 rate=0.3 lambda_remask=0.0
+[2026-07-22 09:46:04][INFO]   [struct_query] mode=highpass multihop=2 add_cc=False
+[2026-07-22 09:46:04][INFO] [epoch   0] total=2.0739 ssl_z=0.0000 ssl_h=2.0546 proto=0.9660 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:04][INFO]   [diag   0] mean(g_c)=0.521 mean(g_s)=0.502 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.830 (norm=2.830) corr(Qc,Qs)=0.491 agree(Pc,Ps)=0.039 eff(Mc,Ms)=16.2,28.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.729,0.686 student_MI(c,s)=0.022,0.026 student_H(c,s)=0.974,0.974 intra(c,s)=0.0079,0.0087 res_ratio(c,s)=0.000,0.000
+[2026-07-22 09:46:04][INFO] [epoch  10] total=1.1636 ssl_z=0.0000 ssl_h=1.1434 proto=1.0083 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:04][INFO]   [diag  10] mean(g_c)=0.504 mean(g_s)=0.473 H(Pc)=3.455 H(Ps)=3.451 ||Mc Ms^T||_F=2.860 (norm=2.811) corr(Qc,Qs)=0.335 agree(Pc,Ps)=0.013 eff(Mc,Ms)=2.8,8.4 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.727,0.681 student_MI(c,s)=0.003,0.024 student_H(c,s)=0.985,0.975 intra(c,s)=0.0084,0.0091 res_ratio(c,s)=0.097,0.095
+[2026-07-22 09:46:05][INFO] [epoch  20] total=1.0786 ssl_z=0.0000 ssl_h=1.0585 proto=1.0013 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:05][INFO]   [diag  20] mean(g_c)=0.494 mean(g_s)=0.475 H(Pc)=3.451 H(Ps)=3.452 ||Mc Ms^T||_F=2.849 (norm=2.825) corr(Qc,Qs)=0.370 agree(Pc,Ps)=0.035 eff(Mc,Ms)=4.4,12.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.723,0.678 student_MI(c,s)=0.014,0.023 student_H(c,s)=0.975,0.976 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.083,0.085
+[2026-07-22 09:46:05][INFO] [epoch  30] total=0.7811 ssl_z=0.0000 ssl_h=0.7613 proto=0.9913 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:05][INFO]   [diag  30] mean(g_c)=0.511 mean(g_s)=0.493 H(Pc)=3.453 H(Ps)=3.452 ||Mc Ms^T||_F=2.864 (norm=2.825) corr(Qc,Qs)=0.402 agree(Pc,Ps)=0.043 eff(Mc,Ms)=12.6,23.5 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.749,0.685 student_MI(c,s)=0.020,0.023 student_H(c,s)=0.977,0.976 intra(c,s)=0.0081,0.0087 res_ratio(c,s)=0.103,0.105
+[2026-07-22 09:46:05][INFO] [epoch  40] total=0.7614 ssl_z=0.0000 ssl_h=0.7418 proto=0.9827 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:05][INFO]   [diag  40] mean(g_c)=0.510 mean(g_s)=0.495 H(Pc)=3.452 H(Ps)=3.451 ||Mc Ms^T||_F=2.860 (norm=2.834) corr(Qc,Qs)=0.413 agree(Pc,Ps)=0.043 eff(Mc,Ms)=13.0,26.4 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.739,0.681 student_MI(c,s)=0.022,0.026 student_H(c,s)=0.976,0.974 intra(c,s)=0.0081,0.0086 res_ratio(c,s)=0.092,0.094
+[2026-07-22 09:46:05][INFO] [epoch  50] total=0.6360 ssl_z=0.0000 ssl_h=0.6165 proto=0.9774 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:05][INFO]   [diag  50] mean(g_c)=0.511 mean(g_s)=0.496 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.860 (norm=2.839) corr(Qc,Qs)=0.419 agree(Pc,Ps)=0.041 eff(Mc,Ms)=15.5,26.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.748,0.688 student_MI(c,s)=0.023,0.026 student_H(c,s)=0.974,0.974 intra(c,s)=0.0081,0.0087 res_ratio(c,s)=0.088,0.091
+[2026-07-22 09:46:05][INFO] [epoch  60] total=0.5061 ssl_z=0.0000 ssl_h=0.4867 proto=0.9706 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:05][INFO]   [diag  60] mean(g_c)=0.507 mean(g_s)=0.492 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.859 (norm=2.844) corr(Qc,Qs)=0.413 agree(Pc,Ps)=0.036 eff(Mc,Ms)=19.2,26.0 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.760,0.685 student_MI(c,s)=0.024,0.026 student_H(c,s)=0.974,0.973 intra(c,s)=0.0081,0.0087 res_ratio(c,s)=0.080,0.081
+[2026-07-22 09:46:05][INFO] [epoch  70] total=0.5292 ssl_z=0.0000 ssl_h=0.5099 proto=0.9650 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:05][INFO]   [diag  70] mean(g_c)=0.507 mean(g_s)=0.492 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.855 (norm=2.850) corr(Qc,Qs)=0.407 agree(Pc,Ps)=0.034 eff(Mc,Ms)=16.6,26.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.744,0.680 student_MI(c,s)=0.025,0.027 student_H(c,s)=0.973,0.973 intra(c,s)=0.0082,0.0088 res_ratio(c,s)=0.070,0.072
+[2026-07-22 09:46:05][INFO] [epoch  80] total=0.4438 ssl_z=0.0000 ssl_h=0.4246 proto=0.9606 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:05][INFO]   [diag  80] mean(g_c)=0.505 mean(g_s)=0.493 H(Pc)=3.450 H(Ps)=3.451 ||Mc Ms^T||_F=2.856 (norm=2.853) corr(Qc,Qs)=0.429 agree(Pc,Ps)=0.033 eff(Mc,Ms)=17.0,24.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.755,0.686 student_MI(c,s)=0.025,0.026 student_H(c,s)=0.973,0.973 intra(c,s)=0.0082,0.0089 res_ratio(c,s)=0.068,0.069
+[2026-07-22 09:46:05][INFO] [epoch  90] total=0.4923 ssl_z=0.0000 ssl_h=0.4732 proto=0.9568 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:05][INFO]   [diag  90] mean(g_c)=0.502 mean(g_s)=0.493 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.858 (norm=2.855) corr(Qc,Qs)=0.413 agree(Pc,Ps)=0.029 eff(Mc,Ms)=17.5,23.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.740,0.684 student_MI(c,s)=0.025,0.026 student_H(c,s)=0.973,0.974 intra(c,s)=0.0083,0.0089 res_ratio(c,s)=0.067,0.069
+[2026-07-22 09:46:05][INFO] [epoch 100] total=0.4389 ssl_z=0.0000 ssl_h=0.4198 proto=0.9541 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:05][INFO]   [diag 100] mean(g_c)=0.501 mean(g_s)=0.494 H(Pc)=3.450 H(Ps)=3.452 ||Mc Ms^T||_F=2.859 (norm=2.856) corr(Qc,Qs)=0.416 agree(Pc,Ps)=0.034 eff(Mc,Ms)=16.3,25.0 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.745,0.684 student_MI(c,s)=0.027,0.025 student_H(c,s)=0.971,0.975 intra(c,s)=0.0083,0.0089 res_ratio(c,s)=0.066,0.068
+[2026-07-22 09:46:05][INFO] [epoch 110] total=0.3837 ssl_z=0.0000 ssl_h=0.3647 proto=0.9481 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:05][INFO]   [diag 110] mean(g_c)=0.502 mean(g_s)=0.490 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.861 (norm=2.858) corr(Qc,Qs)=0.421 agree(Pc,Ps)=0.034 eff(Mc,Ms)=14.9,25.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.744,0.687 student_MI(c,s)=0.028,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0083,0.0089 res_ratio(c,s)=0.067,0.069
+[2026-07-22 09:46:06][INFO] [epoch 120] total=0.3589 ssl_z=0.0000 ssl_h=0.3399 proto=0.9465 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:06][INFO]   [diag 120] mean(g_c)=0.503 mean(g_s)=0.489 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.863 (norm=2.859) corr(Qc,Qs)=0.416 agree(Pc,Ps)=0.031 eff(Mc,Ms)=16.1,23.4 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.743,0.692 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.067,0.068
+[2026-07-22 09:46:06][INFO] [epoch 130] total=0.3834 ssl_z=0.0000 ssl_h=0.3646 proto=0.9430 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:06][INFO]   [diag 130] mean(g_c)=0.501 mean(g_s)=0.491 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.865 (norm=2.859) corr(Qc,Qs)=0.403 agree(Pc,Ps)=0.041 eff(Mc,Ms)=16.4,23.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.733,0.690 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.970,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.069,0.071
+[2026-07-22 09:46:06][INFO] [epoch 140] total=0.3600 ssl_z=0.0000 ssl_h=0.3412 proto=0.9409 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:06][INFO]   [diag 140] mean(g_c)=0.502 mean(g_s)=0.492 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.866 (norm=2.861) corr(Qc,Qs)=0.416 agree(Pc,Ps)=0.032 eff(Mc,Ms)=16.4,24.9 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.732,0.688 student_MI(c,s)=0.030,0.027 student_H(c,s)=0.968,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.069,0.071
+[2026-07-22 09:46:06][INFO] [epoch 150] total=0.3539 ssl_z=0.0000 ssl_h=0.3351 proto=0.9384 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:06][INFO]   [diag 150] mean(g_c)=0.501 mean(g_s)=0.490 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.868 (norm=2.861) corr(Qc,Qs)=0.421 agree(Pc,Ps)=0.038 eff(Mc,Ms)=17.0,25.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.727,0.683 student_MI(c,s)=0.030,0.027 student_H(c,s)=0.968,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.071,0.072
+[2026-07-22 09:46:06][INFO] [epoch 160] total=0.3635 ssl_z=0.0000 ssl_h=0.3447 proto=0.9368 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:06][INFO]   [diag 160] mean(g_c)=0.503 mean(g_s)=0.492 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.868 (norm=2.862) corr(Qc,Qs)=0.415 agree(Pc,Ps)=0.034 eff(Mc,Ms)=18.8,24.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.722,0.682 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.071,0.073
+[2026-07-22 09:46:06][INFO] [epoch 170] total=0.3331 ssl_z=0.0000 ssl_h=0.3144 proto=0.9350 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:06][INFO]   [diag 170] mean(g_c)=0.503 mean(g_s)=0.491 H(Pc)=3.449 H(Ps)=3.450 ||Mc Ms^T||_F=2.869 (norm=2.862) corr(Qc,Qs)=0.413 agree(Pc,Ps)=0.031 eff(Mc,Ms)=16.9,23.0 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.721,0.687 student_MI(c,s)=0.028,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0083,0.0090 res_ratio(c,s)=0.072,0.073
+[2026-07-22 09:46:06][INFO] [epoch 180] total=0.3524 ssl_z=0.0000 ssl_h=0.3337 proto=0.9342 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:06][INFO]   [diag 180] mean(g_c)=0.500 mean(g_s)=0.496 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.869 (norm=2.862) corr(Qc,Qs)=0.430 agree(Pc,Ps)=0.027 eff(Mc,Ms)=18.4,25.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.716,0.688 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0084,0.0090 res_ratio(c,s)=0.071,0.074
+[2026-07-22 09:46:06][INFO] [epoch 190] total=0.3543 ssl_z=0.0000 ssl_h=0.3357 proto=0.9288 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:06][INFO]   [diag 190] mean(g_c)=0.501 mean(g_s)=0.490 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.869 (norm=2.862) corr(Qc,Qs)=0.412 agree(Pc,Ps)=0.032 eff(Mc,Ms)=16.4,24.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.708,0.681 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0084,0.0090 res_ratio(c,s)=0.071,0.073
+[2026-07-22 09:46:06][INFO] [epoch 199] total=0.3450 ssl_z=0.0000 ssl_h=0.3264 proto=0.9325 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:06][INFO]   [diag 199] mean(g_c)=0.502 mean(g_s)=0.492 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.869 (norm=2.862) corr(Qc,Qs)=0.407 agree(Pc,Ps)=0.025 eff(Mc,Ms)=16.4,24.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.714,0.684 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.968,0.973 intra(c,s)=0.0084,0.0090 res_ratio(c,s)=0.072,0.073
+[2026-07-22 09:46:06][INFO] [profile:training_optimization] status=complete wall=2.336s peak_cuda_allocated=576.33MiB peak_cuda_reserved=840.00MiB
+[2026-07-22 09:46:06][INFO] [profile:training] status=complete wall=2.339s peak_cuda_allocated=576.33MiB peak_cuda_reserved=840.00MiB
+[2026-07-22 09:46:06][INFO] pretraining finished (seed=123).
+[2026-07-22 09:46:06][INFO] saved loss+acc curve -> ./outputs/dq4_cora_base_seed123/loss_acc_curve.png
+[2026-07-22 09:46:06][INFO]   [eval-cache] computing node representations once for all downstream tasks
+[2026-07-22 09:46:06][INFO] [profile:inference] status=complete wall=0.002s peak_cuda_allocated=324.27MiB peak_cuda_reserved=356.00MiB
+[2026-07-22 09:46:06][INFO]   [eval-cache] ready; downstream tasks reuse the same keys=['Z', 'H', 'Rc', 'Rs', 'Pc', 'Ps'] protocol=exact_full_graph
+[2026-07-22 09:46:07][INFO] 
+=== Node Classification ===
+  val_accuracy             85.02  ± 2.40
+  val_macro_f1             83.59  ± 3.18
+  val_micro_f1             85.02  ± 2.40
+  test_accuracy            83.30  ± 0.55
+  test_macro_f1            81.98  ± 0.47
+  test_micro_f1            83.30  ± 0.55
+[2026-07-22 09:46:07][INFO] [profile:downstream/node_classification] status=complete wall=0.161s peak_cuda_allocated=93.28MiB peak_cuda_reserved=356.00MiB
+[2026-07-22 09:46:07][INFO] saved results -> ./outputs/dq4_cora_base_seed123/results_node_classification.json
+[2026-07-22 09:46:07][INFO] 
+=== Community Detection ===
+  acc                      71.23  ± 0.09
+  nmi                      56.36  ± 0.08
+  ari                      49.49  ± 0.08
+[2026-07-22 09:46:07][INFO] [profile:downstream/community_detection] status=complete wall=0.753s peak_cuda_allocated=78.28MiB peak_cuda_reserved=356.00MiB
+[2026-07-22 09:46:07][INFO] saved results -> ./outputs/dq4_cora_base_seed123/results_community_detection.json
+[2026-07-22 09:46:07][INFO] saved runtime profile -> ./outputs/dq4_cora_base_seed123/runtime_profile.json
+[2026-07-22 09:46:07][INFO] ===== [2/5] seed=124 (base 123 + 1) =====
+[2026-07-22 09:46:07][INFO] [epoch   0] total=1.9717 ssl_z=0.0000 ssl_h=1.9523 proto=0.9685 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:07][INFO]   [diag   0] mean(g_c)=0.514 mean(g_s)=0.494 H(Pc)=3.452 H(Ps)=3.451 ||Mc Ms^T||_F=2.843 (norm=2.843) corr(Qc,Qs)=0.496 agree(Pc,Ps)=0.042 eff(Mc,Ms)=19.1,30.4 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.736,0.689 student_MI(c,s)=0.022,0.026 student_H(c,s)=0.975,0.974 intra(c,s)=0.0076,0.0089 res_ratio(c,s)=0.000,0.000
+[2026-07-22 09:46:07][INFO] [epoch  10] total=1.1111 ssl_z=0.0000 ssl_h=1.0910 proto=1.0072 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:07][INFO]   [diag  10] mean(g_c)=0.526 mean(g_s)=0.490 H(Pc)=3.454 H(Ps)=3.450 ||Mc Ms^T||_F=2.904 (norm=2.853) corr(Qc,Qs)=0.324 agree(Pc,Ps)=0.018 eff(Mc,Ms)=4.8,7.9 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.733,0.680 student_MI(c,s)=0.005,0.026 student_H(c,s)=0.980,0.972 intra(c,s)=0.0079,0.0093 res_ratio(c,s)=0.098,0.092
+[2026-07-22 09:46:08][INFO] [epoch  20] total=0.9249 ssl_z=0.0000 ssl_h=0.9050 proto=0.9990 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:08][INFO]   [diag  20] mean(g_c)=0.511 mean(g_s)=0.483 H(Pc)=3.452 H(Ps)=3.449 ||Mc Ms^T||_F=2.854 (norm=2.837) corr(Qc,Qs)=0.369 agree(Pc,Ps)=0.022 eff(Mc,Ms)=5.6,17.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.739,0.679 student_MI(c,s)=0.018,0.028 student_H(c,s)=0.974,0.971 intra(c,s)=0.0077,0.0089 res_ratio(c,s)=0.079,0.075
+[2026-07-22 09:46:08][INFO] [epoch  30] total=0.7895 ssl_z=0.0000 ssl_h=0.7698 proto=0.9889 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:08][INFO]   [diag  30] mean(g_c)=0.511 mean(g_s)=0.493 H(Pc)=3.450 H(Ps)=3.452 ||Mc Ms^T||_F=2.846 (norm=2.835) corr(Qc,Qs)=0.406 agree(Pc,Ps)=0.035 eff(Mc,Ms)=17.0,25.0 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.746,0.676 student_MI(c,s)=0.023,0.025 student_H(c,s)=0.973,0.975 intra(c,s)=0.0077,0.0089 res_ratio(c,s)=0.078,0.076
+[2026-07-22 09:46:08][INFO] [epoch  40] total=0.6890 ssl_z=0.0000 ssl_h=0.6694 proto=0.9809 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:08][INFO]   [diag  40] mean(g_c)=0.515 mean(g_s)=0.489 H(Pc)=3.450 H(Ps)=3.451 ||Mc Ms^T||_F=2.827 (norm=2.829) corr(Qc,Qs)=0.425 agree(Pc,Ps)=0.025 eff(Mc,Ms)=16.3,25.5 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.747,0.684 student_MI(c,s)=0.025,0.026 student_H(c,s)=0.971,0.974 intra(c,s)=0.0078,0.0090 res_ratio(c,s)=0.073,0.071
+[2026-07-22 09:46:08][INFO] [epoch  50] total=0.6166 ssl_z=0.0000 ssl_h=0.5971 proto=0.9733 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:08][INFO]   [diag  50] mean(g_c)=0.513 mean(g_s)=0.484 H(Pc)=3.450 H(Ps)=3.451 ||Mc Ms^T||_F=2.799 (norm=2.820) corr(Qc,Qs)=0.431 agree(Pc,Ps)=0.035 eff(Mc,Ms)=20.1,26.0 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.748,0.677 student_MI(c,s)=0.026,0.025 student_H(c,s)=0.972,0.974 intra(c,s)=0.0079,0.0091 res_ratio(c,s)=0.060,0.057
+[2026-07-22 09:46:08][INFO] [epoch  60] total=0.5430 ssl_z=0.0000 ssl_h=0.5237 proto=0.9631 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:08][INFO]   [diag  60] mean(g_c)=0.513 mean(g_s)=0.483 H(Pc)=3.450 H(Ps)=3.452 ||Mc Ms^T||_F=2.798 (norm=2.816) corr(Qc,Qs)=0.431 agree(Pc,Ps)=0.039 eff(Mc,Ms)=22.3,27.5 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.745,0.678 student_MI(c,s)=0.027,0.025 student_H(c,s)=0.972,0.975 intra(c,s)=0.0080,0.0092 res_ratio(c,s)=0.061,0.058
+[2026-07-22 09:46:08][INFO] [epoch  70] total=0.6044 ssl_z=0.0000 ssl_h=0.5852 proto=0.9596 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:08][INFO]   [diag  70] mean(g_c)=0.513 mean(g_s)=0.482 H(Pc)=3.450 H(Ps)=3.452 ||Mc Ms^T||_F=2.795 (norm=2.813) corr(Qc,Qs)=0.426 agree(Pc,Ps)=0.037 eff(Mc,Ms)=22.7,27.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.729,0.673 student_MI(c,s)=0.028,0.025 student_H(c,s)=0.971,0.975 intra(c,s)=0.0080,0.0092 res_ratio(c,s)=0.057,0.055
+[2026-07-22 09:46:08][INFO] [epoch  80] total=0.4737 ssl_z=0.0000 ssl_h=0.4547 proto=0.9502 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:08][INFO]   [diag  80] mean(g_c)=0.510 mean(g_s)=0.486 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.792 (norm=2.809) corr(Qc,Qs)=0.435 agree(Pc,Ps)=0.036 eff(Mc,Ms)=23.0,26.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.731,0.676 student_MI(c,s)=0.029,0.026 student_H(c,s)=0.970,0.974 intra(c,s)=0.0081,0.0093 res_ratio(c,s)=0.056,0.055
+[2026-07-22 09:46:08][INFO] [epoch  90] total=0.4557 ssl_z=0.0000 ssl_h=0.4367 proto=0.9501 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:08][INFO]   [diag  90] mean(g_c)=0.512 mean(g_s)=0.487 H(Pc)=3.448 H(Ps)=3.452 ||Mc Ms^T||_F=2.790 (norm=2.807) corr(Qc,Qs)=0.428 agree(Pc,Ps)=0.048 eff(Mc,Ms)=20.9,27.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.734,0.675 student_MI(c,s)=0.030,0.025 student_H(c,s)=0.968,0.975 intra(c,s)=0.0081,0.0093 res_ratio(c,s)=0.058,0.056
+[2026-07-22 09:46:08][INFO] [epoch 100] total=0.4213 ssl_z=0.0000 ssl_h=0.4025 proto=0.9430 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:08][INFO]   [diag 100] mean(g_c)=0.510 mean(g_s)=0.482 H(Pc)=3.448 H(Ps)=3.452 ||Mc Ms^T||_F=2.786 (norm=2.804) corr(Qc,Qs)=0.431 agree(Pc,Ps)=0.035 eff(Mc,Ms)=20.9,28.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.722,0.675 student_MI(c,s)=0.031,0.025 student_H(c,s)=0.968,0.975 intra(c,s)=0.0081,0.0093 res_ratio(c,s)=0.057,0.055
+[2026-07-22 09:46:09][INFO] [epoch 110] total=0.4480 ssl_z=0.0000 ssl_h=0.4292 proto=0.9391 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:09][INFO]   [diag 110] mean(g_c)=0.510 mean(g_s)=0.487 H(Pc)=3.447 H(Ps)=3.451 ||Mc Ms^T||_F=2.783 (norm=2.801) corr(Qc,Qs)=0.429 agree(Pc,Ps)=0.039 eff(Mc,Ms)=24.0,26.5 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.716,0.676 student_MI(c,s)=0.032,0.026 student_H(c,s)=0.966,0.974 intra(c,s)=0.0081,0.0094 res_ratio(c,s)=0.057,0.056
+[2026-07-22 09:46:09][INFO] [epoch 120] total=0.3934 ssl_z=0.0000 ssl_h=0.3747 proto=0.9351 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:09][INFO]   [diag 120] mean(g_c)=0.513 mean(g_s)=0.485 H(Pc)=3.447 H(Ps)=3.451 ||Mc Ms^T||_F=2.784 (norm=2.800) corr(Qc,Qs)=0.434 agree(Pc,Ps)=0.038 eff(Mc,Ms)=21.3,26.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.710,0.676 student_MI(c,s)=0.033,0.026 student_H(c,s)=0.965,0.974 intra(c,s)=0.0081,0.0093 res_ratio(c,s)=0.060,0.059
+[2026-07-22 09:46:09][INFO] [epoch 130] total=0.4263 ssl_z=0.0000 ssl_h=0.4076 proto=0.9348 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:09][INFO]   [diag 130] mean(g_c)=0.511 mean(g_s)=0.485 H(Pc)=3.447 H(Ps)=3.451 ||Mc Ms^T||_F=2.782 (norm=2.799) corr(Qc,Qs)=0.424 agree(Pc,Ps)=0.032 eff(Mc,Ms)=23.2,27.0 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.707,0.683 student_MI(c,s)=0.033,0.026 student_H(c,s)=0.965,0.974 intra(c,s)=0.0081,0.0094 res_ratio(c,s)=0.060,0.059
+[2026-07-22 09:46:09][INFO] [epoch 140] total=0.3798 ssl_z=0.0000 ssl_h=0.3612 proto=0.9315 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:09][INFO]   [diag 140] mean(g_c)=0.512 mean(g_s)=0.482 H(Pc)=3.446 H(Ps)=3.451 ||Mc Ms^T||_F=2.783 (norm=2.798) corr(Qc,Qs)=0.430 agree(Pc,Ps)=0.040 eff(Mc,Ms)=21.1,26.5 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.705,0.680 student_MI(c,s)=0.034,0.027 student_H(c,s)=0.964,0.973 intra(c,s)=0.0081,0.0094 res_ratio(c,s)=0.062,0.060
+[2026-07-22 09:46:09][INFO] [epoch 150] total=0.4071 ssl_z=0.0000 ssl_h=0.3885 proto=0.9298 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:09][INFO]   [diag 150] mean(g_c)=0.513 mean(g_s)=0.484 H(Pc)=3.446 H(Ps)=3.451 ||Mc Ms^T||_F=2.782 (norm=2.797) corr(Qc,Qs)=0.409 agree(Pc,Ps)=0.031 eff(Mc,Ms)=22.3,26.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.696,0.672 student_MI(c,s)=0.035,0.026 student_H(c,s)=0.964,0.974 intra(c,s)=0.0081,0.0094 res_ratio(c,s)=0.063,0.061
+[2026-07-22 09:46:09][INFO] [epoch 160] total=0.3682 ssl_z=0.0000 ssl_h=0.3497 proto=0.9274 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:09][INFO]   [diag 160] mean(g_c)=0.512 mean(g_s)=0.484 H(Pc)=3.446 H(Ps)=3.451 ||Mc Ms^T||_F=2.782 (norm=2.797) corr(Qc,Qs)=0.423 agree(Pc,Ps)=0.035 eff(Mc,Ms)=22.0,26.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.699,0.676 student_MI(c,s)=0.035,0.027 student_H(c,s)=0.964,0.973 intra(c,s)=0.0081,0.0094 res_ratio(c,s)=0.064,0.062
+[2026-07-22 09:46:09][INFO] [epoch 170] total=0.3732 ssl_z=0.0000 ssl_h=0.3547 proto=0.9247 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:09][INFO]   [diag 170] mean(g_c)=0.514 mean(g_s)=0.484 H(Pc)=3.446 H(Ps)=3.451 ||Mc Ms^T||_F=2.781 (norm=2.796) corr(Qc,Qs)=0.431 agree(Pc,Ps)=0.033 eff(Mc,Ms)=23.1,26.4 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.690,0.676 student_MI(c,s)=0.035,0.026 student_H(c,s)=0.964,0.974 intra(c,s)=0.0081,0.0094 res_ratio(c,s)=0.064,0.062
+[2026-07-22 09:46:09][INFO] [epoch 180] total=0.3764 ssl_z=0.0000 ssl_h=0.3579 proto=0.9266 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:09][INFO]   [diag 180] mean(g_c)=0.513 mean(g_s)=0.485 H(Pc)=3.446 H(Ps)=3.451 ||Mc Ms^T||_F=2.781 (norm=2.796) corr(Qc,Qs)=0.408 agree(Pc,Ps)=0.031 eff(Mc,Ms)=22.3,26.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.687,0.677 student_MI(c,s)=0.035,0.027 student_H(c,s)=0.963,0.973 intra(c,s)=0.0081,0.0094 res_ratio(c,s)=0.064,0.062
+[2026-07-22 09:46:09][INFO] [epoch 190] total=0.4404 ssl_z=0.0000 ssl_h=0.4219 proto=0.9222 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:09][INFO]   [diag 190] mean(g_c)=0.514 mean(g_s)=0.483 H(Pc)=3.446 H(Ps)=3.451 ||Mc Ms^T||_F=2.781 (norm=2.796) corr(Qc,Qs)=0.423 agree(Pc,Ps)=0.037 eff(Mc,Ms)=22.6,26.9 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.674,0.677 student_MI(c,s)=0.035,0.027 student_H(c,s)=0.964,0.973 intra(c,s)=0.0081,0.0094 res_ratio(c,s)=0.065,0.063
+[2026-07-22 09:46:09][INFO] [epoch 199] total=0.3721 ssl_z=0.0000 ssl_h=0.3536 proto=0.9219 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:09][INFO]   [diag 199] mean(g_c)=0.513 mean(g_s)=0.485 H(Pc)=3.446 H(Ps)=3.451 ||Mc Ms^T||_F=2.781 (norm=2.796) corr(Qc,Qs)=0.422 agree(Pc,Ps)=0.037 eff(Mc,Ms)=22.3,27.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.681,0.679 student_MI(c,s)=0.034,0.026 student_H(c,s)=0.964,0.973 intra(c,s)=0.0081,0.0094 res_ratio(c,s)=0.065,0.063
+[2026-07-22 09:46:09][INFO] [profile:training_optimization] status=complete wall=2.082s peak_cuda_allocated=576.36MiB peak_cuda_reserved=912.00MiB
+[2026-07-22 09:46:09][INFO] [profile:training] status=complete wall=2.084s peak_cuda_allocated=576.36MiB peak_cuda_reserved=912.00MiB
+[2026-07-22 09:46:09][INFO] pretraining finished (seed=124).
+[2026-07-22 09:46:09][INFO] saved loss+acc curve -> ./outputs/dq4_cora_base_seed124/loss_acc_curve.png
+[2026-07-22 09:46:09][INFO]   [eval-cache] computing node representations once for all downstream tasks
+[2026-07-22 09:46:10][INFO] [profile:inference] status=complete wall=0.002s peak_cuda_allocated=324.27MiB peak_cuda_reserved=352.00MiB
+[2026-07-22 09:46:10][INFO]   [eval-cache] ready; downstream tasks reuse the same keys=['Z', 'H', 'Rc', 'Rs', 'Pc', 'Ps'] protocol=exact_full_graph
+[2026-07-22 09:46:10][INFO] 
+=== Node Classification ===
+  val_accuracy             84.06  ± 3.53
+  val_macro_f1             82.24  ± 4.70
+  val_micro_f1             84.06  ± 3.53
+  test_accuracy            83.35  ± 1.48
+  test_macro_f1            81.83  ± 1.78
+  test_micro_f1            83.35  ± 1.48
+[2026-07-22 09:46:10][INFO] [profile:downstream/node_classification] status=complete wall=0.153s peak_cuda_allocated=93.28MiB peak_cuda_reserved=352.00MiB
+[2026-07-22 09:46:10][INFO] saved results -> ./outputs/dq4_cora_base_seed124/results_node_classification.json
+[2026-07-22 09:46:10][INFO] 
+=== Community Detection ===
+  acc                      69.28  ± 0.23
+  nmi                      53.74  ± 0.27
+  ari                      45.77  ± 0.43
+[2026-07-22 09:46:10][INFO] [profile:downstream/community_detection] status=complete wall=0.594s peak_cuda_allocated=78.28MiB peak_cuda_reserved=352.00MiB
+[2026-07-22 09:46:10][INFO] saved results -> ./outputs/dq4_cora_base_seed124/results_community_detection.json
+[2026-07-22 09:46:10][INFO] saved runtime profile -> ./outputs/dq4_cora_base_seed124/runtime_profile.json
+[2026-07-22 09:46:10][INFO] ===== [3/5] seed=125 (base 123 + 2) =====
+[2026-07-22 09:46:10][INFO] [epoch   0] total=2.0776 ssl_z=0.0000 ssl_h=2.0583 proto=0.9670 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:10][INFO]   [diag   0] mean(g_c)=0.475 mean(g_s)=0.501 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.730 (norm=2.730) corr(Qc,Qs)=0.503 agree(Pc,Ps)=0.029 eff(Mc,Ms)=15.8,29.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.725,0.679 student_MI(c,s)=0.023,0.027 student_H(c,s)=0.974,0.973 intra(c,s)=0.0075,0.0084 res_ratio(c,s)=0.000,0.000
+[2026-07-22 09:46:10][INFO] [epoch  10] total=1.1437 ssl_z=0.0000 ssl_h=1.1236 proto=1.0088 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:10][INFO]   [diag  10] mean(g_c)=0.503 mean(g_s)=0.522 H(Pc)=3.455 H(Ps)=3.449 ||Mc Ms^T||_F=2.770 (norm=2.711) corr(Qc,Qs)=0.325 agree(Pc,Ps)=0.021 eff(Mc,Ms)=1.9,4.5 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.730,0.674 student_MI(c,s)=0.005,0.026 student_H(c,s)=0.981,0.972 intra(c,s)=0.0082,0.0095 res_ratio(c,s)=0.100,0.115
+[2026-07-22 09:46:10][INFO] [epoch  20] total=0.9820 ssl_z=0.0000 ssl_h=0.9620 proto=0.9985 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:10][INFO]   [diag  20] mean(g_c)=0.470 mean(g_s)=0.498 H(Pc)=3.452 H(Ps)=3.450 ||Mc Ms^T||_F=2.765 (norm=2.722) corr(Qc,Qs)=0.385 agree(Pc,Ps)=0.025 eff(Mc,Ms)=10.9,22.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.722,0.681 student_MI(c,s)=0.018,0.027 student_H(c,s)=0.976,0.973 intra(c,s)=0.0078,0.0088 res_ratio(c,s)=0.099,0.116
+[2026-07-22 09:46:11][INFO] [epoch  30] total=0.9187 ssl_z=0.0000 ssl_h=0.8989 proto=0.9891 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:11][INFO]   [diag  30] mean(g_c)=0.467 mean(g_s)=0.498 H(Pc)=3.453 H(Ps)=3.451 ||Mc Ms^T||_F=2.752 (norm=2.730) corr(Qc,Qs)=0.389 agree(Pc,Ps)=0.027 eff(Mc,Ms)=13.9,22.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.728,0.672 student_MI(c,s)=0.019,0.025 student_H(c,s)=0.977,0.974 intra(c,s)=0.0076,0.0084 res_ratio(c,s)=0.087,0.104
+[2026-07-22 09:46:11][INFO] [epoch  40] total=0.6976 ssl_z=0.0000 ssl_h=0.6780 proto=0.9798 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:11][INFO]   [diag  40] mean(g_c)=0.471 mean(g_s)=0.503 H(Pc)=3.453 H(Ps)=3.451 ||Mc Ms^T||_F=2.747 (norm=2.735) corr(Qc,Qs)=0.428 agree(Pc,Ps)=0.024 eff(Mc,Ms)=18.2,25.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.733,0.679 student_MI(c,s)=0.022,0.025 student_H(c,s)=0.976,0.974 intra(c,s)=0.0076,0.0084 res_ratio(c,s)=0.083,0.101
+[2026-07-22 09:46:11][INFO] [epoch  50] total=0.6685 ssl_z=0.0000 ssl_h=0.6490 proto=0.9715 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:11][INFO]   [diag  50] mean(g_c)=0.472 mean(g_s)=0.498 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.735 (norm=2.742) corr(Qc,Qs)=0.423 agree(Pc,Ps)=0.030 eff(Mc,Ms)=17.1,27.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.726,0.680 student_MI(c,s)=0.024,0.026 student_H(c,s)=0.973,0.974 intra(c,s)=0.0077,0.0084 res_ratio(c,s)=0.072,0.087
+[2026-07-22 09:46:11][INFO] [epoch  60] total=0.5892 ssl_z=0.0000 ssl_h=0.5699 proto=0.9650 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:11][INFO]   [diag  60] mean(g_c)=0.472 mean(g_s)=0.505 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.730 (norm=2.746) corr(Qc,Qs)=0.435 agree(Pc,Ps)=0.026 eff(Mc,Ms)=15.3,27.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.734,0.681 student_MI(c,s)=0.025,0.027 student_H(c,s)=0.972,0.973 intra(c,s)=0.0078,0.0084 res_ratio(c,s)=0.068,0.082
+[2026-07-22 09:46:11][INFO] [epoch  70] total=0.5948 ssl_z=0.0000 ssl_h=0.5755 proto=0.9611 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:11][INFO]   [diag  70] mean(g_c)=0.470 mean(g_s)=0.500 H(Pc)=3.450 H(Ps)=3.451 ||Mc Ms^T||_F=2.722 (norm=2.749) corr(Qc,Qs)=0.423 agree(Pc,Ps)=0.018 eff(Mc,Ms)=16.2,28.0 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.730,0.677 student_MI(c,s)=0.026,0.026 student_H(c,s)=0.972,0.974 intra(c,s)=0.0079,0.0085 res_ratio(c,s)=0.063,0.076
+[2026-07-22 09:46:11][INFO] [epoch  80] total=0.5486 ssl_z=0.0000 ssl_h=0.5294 proto=0.9579 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:11][INFO]   [diag  80] mean(g_c)=0.471 mean(g_s)=0.503 H(Pc)=3.450 H(Ps)=3.451 ||Mc Ms^T||_F=2.720 (norm=2.752) corr(Qc,Qs)=0.439 agree(Pc,Ps)=0.025 eff(Mc,Ms)=17.9,28.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.734,0.677 student_MI(c,s)=0.027,0.027 student_H(c,s)=0.971,0.973 intra(c,s)=0.0079,0.0086 res_ratio(c,s)=0.061,0.074
+[2026-07-22 09:46:11][INFO] [epoch  90] total=0.5293 ssl_z=0.0000 ssl_h=0.5103 proto=0.9506 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:11][INFO]   [diag  90] mean(g_c)=0.471 mean(g_s)=0.501 H(Pc)=3.450 H(Ps)=3.451 ||Mc Ms^T||_F=2.720 (norm=2.753) corr(Qc,Qs)=0.425 agree(Pc,Ps)=0.031 eff(Mc,Ms)=19.1,28.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.716,0.679 student_MI(c,s)=0.028,0.026 student_H(c,s)=0.971,0.974 intra(c,s)=0.0080,0.0086 res_ratio(c,s)=0.062,0.074
+[2026-07-22 09:46:11][INFO] [epoch 100] total=0.4456 ssl_z=0.0000 ssl_h=0.4267 proto=0.9476 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:11][INFO]   [diag 100] mean(g_c)=0.470 mean(g_s)=0.500 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.726 (norm=2.753) corr(Qc,Qs)=0.437 agree(Pc,Ps)=0.029 eff(Mc,Ms)=17.3,28.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.719,0.679 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0079,0.0086 res_ratio(c,s)=0.065,0.078
+[2026-07-22 09:46:11][INFO] [epoch 110] total=0.4230 ssl_z=0.0000 ssl_h=0.4041 proto=0.9456 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:11][INFO]   [diag 110] mean(g_c)=0.471 mean(g_s)=0.500 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.724 (norm=2.755) corr(Qc,Qs)=0.425 agree(Pc,Ps)=0.029 eff(Mc,Ms)=19.3,27.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.716,0.682 student_MI(c,s)=0.030,0.027 student_H(c,s)=0.969,0.973 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.063,0.075
+[2026-07-22 09:46:12][INFO] [epoch 120] total=0.4368 ssl_z=0.0000 ssl_h=0.4180 proto=0.9429 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:12][INFO]   [diag 120] mean(g_c)=0.471 mean(g_s)=0.499 H(Pc)=3.449 H(Ps)=3.450 ||Mc Ms^T||_F=2.727 (norm=2.756) corr(Qc,Qs)=0.419 agree(Pc,Ps)=0.022 eff(Mc,Ms)=20.0,28.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.714,0.677 student_MI(c,s)=0.029,0.027 student_H(c,s)=0.970,0.973 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.065,0.077
+[2026-07-22 09:46:12][INFO] [epoch 130] total=0.4312 ssl_z=0.0000 ssl_h=0.4124 proto=0.9370 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:12][INFO]   [diag 130] mean(g_c)=0.470 mean(g_s)=0.498 H(Pc)=3.448 H(Ps)=3.450 ||Mc Ms^T||_F=2.728 (norm=2.757) corr(Qc,Qs)=0.428 agree(Pc,Ps)=0.025 eff(Mc,Ms)=17.6,27.4 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.708,0.672 student_MI(c,s)=0.031,0.027 student_H(c,s)=0.967,0.973 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.065,0.077
+[2026-07-22 09:46:12][INFO] [epoch 140] total=0.4359 ssl_z=0.0000 ssl_h=0.4172 proto=0.9348 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:12][INFO]   [diag 140] mean(g_c)=0.471 mean(g_s)=0.499 H(Pc)=3.448 H(Ps)=3.450 ||Mc Ms^T||_F=2.731 (norm=2.758) corr(Qc,Qs)=0.430 agree(Pc,Ps)=0.023 eff(Mc,Ms)=18.3,28.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.700,0.673 student_MI(c,s)=0.031,0.027 student_H(c,s)=0.967,0.973 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.067,0.079
+[2026-07-22 09:46:12][INFO] [epoch 150] total=0.3806 ssl_z=0.0000 ssl_h=0.3619 proto=0.9344 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:12][INFO]   [diag 150] mean(g_c)=0.470 mean(g_s)=0.502 H(Pc)=3.448 H(Ps)=3.450 ||Mc Ms^T||_F=2.732 (norm=2.759) corr(Qc,Qs)=0.415 agree(Pc,Ps)=0.020 eff(Mc,Ms)=16.7,27.5 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.704,0.677 student_MI(c,s)=0.030,0.027 student_H(c,s)=0.967,0.972 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.068,0.081
+[2026-07-22 09:46:12][INFO] [epoch 160] total=0.3646 ssl_z=0.0000 ssl_h=0.3460 proto=0.9319 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:12][INFO]   [diag 160] mean(g_c)=0.471 mean(g_s)=0.499 H(Pc)=3.448 H(Ps)=3.450 ||Mc Ms^T||_F=2.733 (norm=2.760) corr(Qc,Qs)=0.428 agree(Pc,Ps)=0.026 eff(Mc,Ms)=19.0,27.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.698,0.677 student_MI(c,s)=0.030,0.027 student_H(c,s)=0.968,0.972 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.068,0.081
+[2026-07-22 09:46:12][INFO] [epoch 170] total=0.3696 ssl_z=0.0000 ssl_h=0.3510 proto=0.9312 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:12][INFO]   [diag 170] mean(g_c)=0.469 mean(g_s)=0.499 H(Pc)=3.448 H(Ps)=3.450 ||Mc Ms^T||_F=2.733 (norm=2.760) corr(Qc,Qs)=0.424 agree(Pc,Ps)=0.024 eff(Mc,Ms)=18.7,28.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.700,0.681 student_MI(c,s)=0.031,0.027 student_H(c,s)=0.968,0.972 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.068,0.081
+[2026-07-22 09:46:12][INFO] [epoch 180] total=0.3777 ssl_z=0.0000 ssl_h=0.3591 proto=0.9297 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:12][INFO]   [diag 180] mean(g_c)=0.468 mean(g_s)=0.501 H(Pc)=3.448 H(Ps)=3.450 ||Mc Ms^T||_F=2.734 (norm=2.760) corr(Qc,Qs)=0.417 agree(Pc,Ps)=0.025 eff(Mc,Ms)=18.1,27.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.697,0.678 student_MI(c,s)=0.030,0.028 student_H(c,s)=0.968,0.972 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.068,0.082
+[2026-07-22 09:46:12][INFO] [epoch 190] total=0.3794 ssl_z=0.0000 ssl_h=0.3608 proto=0.9303 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:12][INFO]   [diag 190] mean(g_c)=0.470 mean(g_s)=0.501 H(Pc)=3.448 H(Ps)=3.450 ||Mc Ms^T||_F=2.734 (norm=2.760) corr(Qc,Qs)=0.413 agree(Pc,Ps)=0.017 eff(Mc,Ms)=17.5,27.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.694,0.673 student_MI(c,s)=0.030,0.028 student_H(c,s)=0.968,0.972 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.069,0.082
+[2026-07-22 09:46:12][INFO] [epoch 199] total=0.3861 ssl_z=0.0000 ssl_h=0.3675 proto=0.9285 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:12][INFO]   [diag 199] mean(g_c)=0.472 mean(g_s)=0.502 H(Pc)=3.447 H(Ps)=3.450 ||Mc Ms^T||_F=2.734 (norm=2.760) corr(Qc,Qs)=0.413 agree(Pc,Ps)=0.026 eff(Mc,Ms)=14.9,27.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.695,0.681 student_MI(c,s)=0.031,0.028 student_H(c,s)=0.966,0.972 intra(c,s)=0.0080,0.0087 res_ratio(c,s)=0.069,0.082
+[2026-07-22 09:46:12][INFO] [profile:training_optimization] status=complete wall=2.077s peak_cuda_allocated=576.59MiB peak_cuda_reserved=1108.00MiB
+[2026-07-22 09:46:12][INFO] [profile:training] status=complete wall=2.079s peak_cuda_allocated=576.59MiB peak_cuda_reserved=1108.00MiB
+[2026-07-22 09:46:12][INFO] pretraining finished (seed=125).
+[2026-07-22 09:46:12][INFO] saved loss+acc curve -> ./outputs/dq4_cora_base_seed125/loss_acc_curve.png
+[2026-07-22 09:46:12][INFO]   [eval-cache] computing node representations once for all downstream tasks
+[2026-07-22 09:46:12][INFO] [profile:inference] status=complete wall=0.002s peak_cuda_allocated=324.27MiB peak_cuda_reserved=352.00MiB
+[2026-07-22 09:46:12][INFO]   [eval-cache] ready; downstream tasks reuse the same keys=['Z', 'H', 'Rc', 'Rs', 'Pc', 'Ps'] protocol=exact_full_graph
+[2026-07-22 09:46:13][INFO] 
+=== Node Classification ===
+  val_accuracy             84.72  ± 1.95
+  val_macro_f1             83.40  ± 3.10
+  val_micro_f1             84.72  ± 1.95
+  test_accuracy            83.40  ± 1.20
+  test_macro_f1            82.01  ± 1.38
+  test_micro_f1            83.40  ± 1.20
+[2026-07-22 09:46:13][INFO] [profile:downstream/node_classification] status=complete wall=0.157s peak_cuda_allocated=93.28MiB peak_cuda_reserved=352.00MiB
+[2026-07-22 09:46:13][INFO] saved results -> ./outputs/dq4_cora_base_seed125/results_node_classification.json
+[2026-07-22 09:46:13][INFO] 
+=== Community Detection ===
+  acc                      71.45  ± 0.14
+  nmi                      55.03  ± 0.14
+  ari                      48.73  ± 0.17
+[2026-07-22 09:46:13][INFO] [profile:downstream/community_detection] status=complete wall=0.580s peak_cuda_allocated=78.28MiB peak_cuda_reserved=352.00MiB
+[2026-07-22 09:46:13][INFO] saved results -> ./outputs/dq4_cora_base_seed125/results_community_detection.json
+[2026-07-22 09:46:13][INFO] saved runtime profile -> ./outputs/dq4_cora_base_seed125/runtime_profile.json
+[2026-07-22 09:46:13][INFO] ===== [4/5] seed=126 (base 123 + 3) =====
+[2026-07-22 09:46:13][INFO] [epoch   0] total=2.0710 ssl_z=0.0000 ssl_h=2.0518 proto=0.9638 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:13][INFO]   [diag   0] mean(g_c)=0.518 mean(g_s)=0.510 H(Pc)=3.453 H(Ps)=3.450 ||Mc Ms^T||_F=2.868 (norm=2.868) corr(Qc,Qs)=0.487 agree(Pc,Ps)=0.033 eff(Mc,Ms)=21.9,25.5 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.732,0.673 student_MI(c,s)=0.021,0.028 student_H(c,s)=0.977,0.972 intra(c,s)=0.0074,0.0068 res_ratio(c,s)=0.000,0.000
+[2026-07-22 09:46:13][INFO] [epoch  10] total=1.1239 ssl_z=0.0000 ssl_h=1.1038 proto=1.0060 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:13][INFO]   [diag  10] mean(g_c)=0.540 mean(g_s)=0.520 H(Pc)=3.456 H(Ps)=3.453 ||Mc Ms^T||_F=2.943 (norm=2.874) corr(Qc,Qs)=0.317 agree(Pc,Ps)=0.081 eff(Mc,Ms)=2.2,8.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.722,0.669 student_MI(c,s)=0.004,0.021 student_H(c,s)=0.984,0.978 intra(c,s)=0.0080,0.0071 res_ratio(c,s)=0.117,0.111
+[2026-07-22 09:46:13][INFO] [epoch  20] total=0.9935 ssl_z=0.0000 ssl_h=0.9735 proto=0.9985 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:13][INFO]   [diag  20] mean(g_c)=0.495 mean(g_s)=0.503 H(Pc)=3.455 H(Ps)=3.453 ||Mc Ms^T||_F=2.921 (norm=2.874) corr(Qc,Qs)=0.390 agree(Pc,Ps)=0.027 eff(Mc,Ms)=8.1,20.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.726,0.672 student_MI(c,s)=0.015,0.023 student_H(c,s)=0.980,0.977 intra(c,s)=0.0076,0.0068 res_ratio(c,s)=0.105,0.105
+[2026-07-22 09:46:14][INFO] [epoch  30] total=0.8985 ssl_z=0.0000 ssl_h=0.8787 proto=0.9917 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:14][INFO]   [diag  30] mean(g_c)=0.506 mean(g_s)=0.505 H(Pc)=3.452 H(Ps)=3.452 ||Mc Ms^T||_F=2.913 (norm=2.874) corr(Qc,Qs)=0.405 agree(Pc,Ps)=0.025 eff(Mc,Ms)=14.8,22.0 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.737,0.679 student_MI(c,s)=0.021,0.024 student_H(c,s)=0.977,0.976 intra(c,s)=0.0075,0.0068 res_ratio(c,s)=0.108,0.106
+[2026-07-22 09:46:14][INFO] [epoch  40] total=0.7738 ssl_z=0.0000 ssl_h=0.7541 proto=0.9851 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:14][INFO]   [diag  40] mean(g_c)=0.507 mean(g_s)=0.511 H(Pc)=3.451 H(Ps)=3.452 ||Mc Ms^T||_F=2.898 (norm=2.873) corr(Qc,Qs)=0.420 agree(Pc,Ps)=0.034 eff(Mc,Ms)=15.0,23.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.730,0.682 student_MI(c,s)=0.023,0.024 student_H(c,s)=0.975,0.976 intra(c,s)=0.0075,0.0069 res_ratio(c,s)=0.099,0.098
+[2026-07-22 09:46:14][INFO] [epoch  50] total=0.6291 ssl_z=0.0000 ssl_h=0.6095 proto=0.9773 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:14][INFO]   [diag  50] mean(g_c)=0.504 mean(g_s)=0.509 H(Pc)=3.451 H(Ps)=3.453 ||Mc Ms^T||_F=2.881 (norm=2.871) corr(Qc,Qs)=0.423 agree(Pc,Ps)=0.051 eff(Mc,Ms)=14.9,26.0 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.745,0.691 student_MI(c,s)=0.022,0.024 student_H(c,s)=0.974,0.976 intra(c,s)=0.0075,0.0070 res_ratio(c,s)=0.086,0.085
+[2026-07-22 09:46:14][INFO] [epoch  60] total=0.6129 ssl_z=0.0000 ssl_h=0.5935 proto=0.9708 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:14][INFO]   [diag  60] mean(g_c)=0.508 mean(g_s)=0.508 H(Pc)=3.451 H(Ps)=3.452 ||Mc Ms^T||_F=2.870 (norm=2.870) corr(Qc,Qs)=0.423 agree(Pc,Ps)=0.050 eff(Mc,Ms)=15.5,27.0 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.745,0.695 student_MI(c,s)=0.025,0.024 student_H(c,s)=0.973,0.976 intra(c,s)=0.0076,0.0071 res_ratio(c,s)=0.079,0.079
+[2026-07-22 09:46:14][INFO] [epoch  70] total=0.5423 ssl_z=0.0000 ssl_h=0.5231 proto=0.9635 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:14][INFO]   [diag  70] mean(g_c)=0.507 mean(g_s)=0.505 H(Pc)=3.450 H(Ps)=3.452 ||Mc Ms^T||_F=2.862 (norm=2.868) corr(Qc,Qs)=0.423 agree(Pc,Ps)=0.050 eff(Mc,Ms)=18.6,26.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.739,0.690 student_MI(c,s)=0.026,0.024 student_H(c,s)=0.972,0.976 intra(c,s)=0.0077,0.0072 res_ratio(c,s)=0.074,0.073
+[2026-07-22 09:46:14][INFO] [epoch  80] total=0.5478 ssl_z=0.0000 ssl_h=0.5286 proto=0.9622 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:14][INFO]   [diag  80] mean(g_c)=0.505 mean(g_s)=0.504 H(Pc)=3.450 H(Ps)=3.452 ||Mc Ms^T||_F=2.862 (norm=2.867) corr(Qc,Qs)=0.410 agree(Pc,Ps)=0.040 eff(Mc,Ms)=17.6,26.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.735,0.684 student_MI(c,s)=0.026,0.024 student_H(c,s)=0.972,0.976 intra(c,s)=0.0077,0.0073 res_ratio(c,s)=0.075,0.074
+[2026-07-22 09:46:14][INFO] [epoch  90] total=0.4660 ssl_z=0.0000 ssl_h=0.4469 proto=0.9538 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:14][INFO]   [diag  90] mean(g_c)=0.509 mean(g_s)=0.504 H(Pc)=3.450 H(Ps)=3.452 ||Mc Ms^T||_F=2.856 (norm=2.865) corr(Qc,Qs)=0.428 agree(Pc,Ps)=0.044 eff(Mc,Ms)=17.3,26.4 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.735,0.686 student_MI(c,s)=0.027,0.024 student_H(c,s)=0.971,0.976 intra(c,s)=0.0078,0.0073 res_ratio(c,s)=0.072,0.070
+[2026-07-22 09:46:14][INFO] [epoch 100] total=0.4517 ssl_z=0.0000 ssl_h=0.4327 proto=0.9507 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:14][INFO]   [diag 100] mean(g_c)=0.507 mean(g_s)=0.504 H(Pc)=3.449 H(Ps)=3.452 ||Mc Ms^T||_F=2.854 (norm=2.863) corr(Qc,Qs)=0.433 agree(Pc,Ps)=0.043 eff(Mc,Ms)=16.6,26.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.728,0.687 student_MI(c,s)=0.028,0.025 student_H(c,s)=0.970,0.975 intra(c,s)=0.0079,0.0073 res_ratio(c,s)=0.072,0.071
+[2026-07-22 09:46:14][INFO] [epoch 110] total=0.4691 ssl_z=0.0000 ssl_h=0.4502 proto=0.9483 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:14][INFO]   [diag 110] mean(g_c)=0.507 mean(g_s)=0.503 H(Pc)=3.449 H(Ps)=3.452 ||Mc Ms^T||_F=2.855 (norm=2.862) corr(Qc,Qs)=0.424 agree(Pc,Ps)=0.044 eff(Mc,Ms)=19.3,26.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.724,0.697 student_MI(c,s)=0.028,0.025 student_H(c,s)=0.970,0.975 intra(c,s)=0.0079,0.0073 res_ratio(c,s)=0.075,0.073
+[2026-07-22 09:46:14][INFO] [epoch 120] total=0.4300 ssl_z=0.0000 ssl_h=0.4111 proto=0.9466 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:14][INFO]   [diag 120] mean(g_c)=0.507 mean(g_s)=0.504 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.853 (norm=2.860) corr(Qc,Qs)=0.433 agree(Pc,Ps)=0.034 eff(Mc,Ms)=18.7,25.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.724,0.689 student_MI(c,s)=0.028,0.026 student_H(c,s)=0.970,0.974 intra(c,s)=0.0079,0.0073 res_ratio(c,s)=0.074,0.073
+[2026-07-22 09:46:15][INFO] [epoch 130] total=0.3998 ssl_z=0.0000 ssl_h=0.3809 proto=0.9444 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:15][INFO]   [diag 130] mean(g_c)=0.505 mean(g_s)=0.502 H(Pc)=3.449 H(Ps)=3.452 ||Mc Ms^T||_F=2.853 (norm=2.859) corr(Qc,Qs)=0.420 agree(Pc,Ps)=0.035 eff(Mc,Ms)=17.8,26.4 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.728,0.693 student_MI(c,s)=0.029,0.025 student_H(c,s)=0.969,0.975 intra(c,s)=0.0079,0.0073 res_ratio(c,s)=0.075,0.074
+[2026-07-22 09:46:15][INFO] [epoch 140] total=0.3866 ssl_z=0.0000 ssl_h=0.3678 proto=0.9407 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:15][INFO]   [diag 140] mean(g_c)=0.505 mean(g_s)=0.503 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.854 (norm=2.859) corr(Qc,Qs)=0.416 agree(Pc,Ps)=0.031 eff(Mc,Ms)=18.0,26.5 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.720,0.697 student_MI(c,s)=0.029,0.026 student_H(c,s)=0.968,0.974 intra(c,s)=0.0079,0.0073 res_ratio(c,s)=0.076,0.076
+[2026-07-22 09:46:15][INFO] [epoch 150] total=0.3824 ssl_z=0.0000 ssl_h=0.3636 proto=0.9402 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:15][INFO]   [diag 150] mean(g_c)=0.507 mean(g_s)=0.500 H(Pc)=3.449 H(Ps)=3.452 ||Mc Ms^T||_F=2.855 (norm=2.858) corr(Qc,Qs)=0.431 agree(Pc,Ps)=0.028 eff(Mc,Ms)=19.6,26.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.722,0.690 student_MI(c,s)=0.029,0.025 student_H(c,s)=0.969,0.975 intra(c,s)=0.0079,0.0073 res_ratio(c,s)=0.079,0.077
+[2026-07-22 09:46:15][INFO] [epoch 160] total=0.3816 ssl_z=0.0000 ssl_h=0.3628 proto=0.9382 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:15][INFO]   [diag 160] mean(g_c)=0.506 mean(g_s)=0.504 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.854 (norm=2.858) corr(Qc,Qs)=0.422 agree(Pc,Ps)=0.039 eff(Mc,Ms)=15.8,26.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.717,0.691 student_MI(c,s)=0.030,0.026 student_H(c,s)=0.968,0.974 intra(c,s)=0.0079,0.0073 res_ratio(c,s)=0.079,0.078
+[2026-07-22 09:46:15][INFO] [epoch 170] total=0.3894 ssl_z=0.0000 ssl_h=0.3706 proto=0.9398 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:15][INFO]   [diag 170] mean(g_c)=0.504 mean(g_s)=0.502 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.855 (norm=2.858) corr(Qc,Qs)=0.422 agree(Pc,Ps)=0.039 eff(Mc,Ms)=15.8,27.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.714,0.696 student_MI(c,s)=0.030,0.026 student_H(c,s)=0.967,0.974 intra(c,s)=0.0079,0.0073 res_ratio(c,s)=0.079,0.078
+[2026-07-22 09:46:15][INFO] [epoch 180] total=0.3659 ssl_z=0.0000 ssl_h=0.3472 proto=0.9342 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:15][INFO]   [diag 180] mean(g_c)=0.504 mean(g_s)=0.502 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.855 (norm=2.858) corr(Qc,Qs)=0.422 agree(Pc,Ps)=0.032 eff(Mc,Ms)=17.4,26.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.717,0.692 student_MI(c,s)=0.030,0.026 student_H(c,s)=0.968,0.974 intra(c,s)=0.0079,0.0073 res_ratio(c,s)=0.080,0.079
+[2026-07-22 09:46:15][INFO] [epoch 190] total=0.3805 ssl_z=0.0000 ssl_h=0.3618 proto=0.9351 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:15][INFO]   [diag 190] mean(g_c)=0.504 mean(g_s)=0.501 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.856 (norm=2.858) corr(Qc,Qs)=0.417 agree(Pc,Ps)=0.040 eff(Mc,Ms)=18.0,25.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.714,0.696 student_MI(c,s)=0.030,0.026 student_H(c,s)=0.967,0.974 intra(c,s)=0.0079,0.0073 res_ratio(c,s)=0.080,0.079
+[2026-07-22 09:46:15][INFO] [epoch 199] total=0.3805 ssl_z=0.0000 ssl_h=0.3619 proto=0.9323 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:15][INFO]   [diag 199] mean(g_c)=0.504 mean(g_s)=0.502 H(Pc)=3.448 H(Ps)=3.451 ||Mc Ms^T||_F=2.856 (norm=2.858) corr(Qc,Qs)=0.424 agree(Pc,Ps)=0.042 eff(Mc,Ms)=16.2,26.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.706,0.693 student_MI(c,s)=0.030,0.026 student_H(c,s)=0.967,0.974 intra(c,s)=0.0079,0.0073 res_ratio(c,s)=0.080,0.079
+[2026-07-22 09:46:15][INFO] [profile:training_optimization] status=complete wall=2.055s peak_cuda_allocated=576.22MiB peak_cuda_reserved=912.00MiB
+[2026-07-22 09:46:15][INFO] [profile:training] status=complete wall=2.058s peak_cuda_allocated=576.22MiB peak_cuda_reserved=912.00MiB
+[2026-07-22 09:46:15][INFO] pretraining finished (seed=126).
+[2026-07-22 09:46:15][INFO] saved loss+acc curve -> ./outputs/dq4_cora_base_seed126/loss_acc_curve.png
+[2026-07-22 09:46:15][INFO]   [eval-cache] computing node representations once for all downstream tasks
+[2026-07-22 09:46:15][INFO] [profile:inference] status=complete wall=0.002s peak_cuda_allocated=324.27MiB peak_cuda_reserved=360.00MiB
+[2026-07-22 09:46:15][INFO]   [eval-cache] ready; downstream tasks reuse the same keys=['Z', 'H', 'Rc', 'Rs', 'Pc', 'Ps'] protocol=exact_full_graph
+[2026-07-22 09:46:15][INFO] 
+=== Node Classification ===
+  val_accuracy             85.39  ± 1.96
+  val_macro_f1             83.71  ± 2.50
+  val_micro_f1             85.39  ± 1.96
+  test_accuracy            83.30  ± 1.13
+  test_macro_f1            81.74  ± 1.38
+  test_micro_f1            83.30  ± 1.13
+[2026-07-22 09:46:15][INFO] [profile:downstream/node_classification] status=complete wall=0.151s peak_cuda_allocated=92.44MiB peak_cuda_reserved=360.00MiB
+[2026-07-22 09:46:15][INFO] saved results -> ./outputs/dq4_cora_base_seed126/results_node_classification.json
+[2026-07-22 09:46:16][INFO] 
+=== Community Detection ===
+  acc                      71.85  ± 0.34
+  nmi                      55.11  ± 0.26
+  ari                      50.37  ± 0.58
+[2026-07-22 09:46:16][INFO] [profile:downstream/community_detection] status=complete wall=0.537s peak_cuda_allocated=77.44MiB peak_cuda_reserved=360.00MiB
+[2026-07-22 09:46:16][INFO] saved results -> ./outputs/dq4_cora_base_seed126/results_community_detection.json
+[2026-07-22 09:46:16][INFO] saved runtime profile -> ./outputs/dq4_cora_base_seed126/runtime_profile.json
+[2026-07-22 09:46:16][INFO] ===== [5/5] seed=127 (base 123 + 4) =====
+[2026-07-22 09:46:16][INFO] [epoch   0] total=2.0419 ssl_z=0.0000 ssl_h=2.0225 proto=0.9678 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:16][INFO]   [diag   0] mean(g_c)=0.511 mean(g_s)=0.504 H(Pc)=3.450 H(Ps)=3.451 ||Mc Ms^T||_F=2.897 (norm=2.897) corr(Qc,Qs)=0.478 agree(Pc,Ps)=0.038 eff(Mc,Ms)=14.2,28.4 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.726,0.683 student_MI(c,s)=0.022,0.026 student_H(c,s)=0.972,0.974 intra(c,s)=0.0074,0.0079 res_ratio(c,s)=0.000,0.000
+[2026-07-22 09:46:16][INFO] [epoch  10] total=1.1015 ssl_z=0.0000 ssl_h=1.0812 proto=1.0151 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:16][INFO]   [diag  10] mean(g_c)=0.520 mean(g_s)=0.540 H(Pc)=3.449 H(Ps)=3.449 ||Mc Ms^T||_F=2.968 (norm=2.897) corr(Qc,Qs)=0.317 agree(Pc,Ps)=0.018 eff(Mc,Ms)=1.1,9.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.732,0.684 student_MI(c,s)=0.003,0.026 student_H(c,s)=0.968,0.972 intra(c,s)=0.0078,0.0083 res_ratio(c,s)=0.116,0.124
+[2026-07-22 09:46:16][INFO] [epoch  20] total=0.8979 ssl_z=0.0000 ssl_h=0.8778 proto=1.0015 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:16][INFO]   [diag  20] mean(g_c)=0.503 mean(g_s)=0.520 H(Pc)=3.452 H(Ps)=3.452 ||Mc Ms^T||_F=2.977 (norm=2.899) corr(Qc,Qs)=0.364 agree(Pc,Ps)=0.111 eff(Mc,Ms)=5.2,14.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.742,0.687 student_MI(c,s)=0.014,0.024 student_H(c,s)=0.975,0.975 intra(c,s)=0.0077,0.0082 res_ratio(c,s)=0.137,0.148
+[2026-07-22 09:46:16][INFO] [epoch  30] total=0.7534 ssl_z=0.0000 ssl_h=0.7336 proto=0.9916 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:16][INFO]   [diag  30] mean(g_c)=0.512 mean(g_s)=0.512 H(Pc)=3.452 H(Ps)=3.452 ||Mc Ms^T||_F=2.985 (norm=2.901) corr(Qc,Qs)=0.400 agree(Pc,Ps)=0.040 eff(Mc,Ms)=9.4,23.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.751,0.692 student_MI(c,s)=0.019,0.024 student_H(c,s)=0.976,0.976 intra(c,s)=0.0076,0.0082 res_ratio(c,s)=0.155,0.162
+[2026-07-22 09:46:16][INFO] [epoch  40] total=0.6310 ssl_z=0.0000 ssl_h=0.6113 proto=0.9872 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:16][INFO]   [diag  40] mean(g_c)=0.511 mean(g_s)=0.506 H(Pc)=3.451 H(Ps)=3.452 ||Mc Ms^T||_F=2.971 (norm=2.903) corr(Qc,Qs)=0.407 agree(Pc,Ps)=0.034 eff(Mc,Ms)=15.9,25.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.752,0.686 student_MI(c,s)=0.021,0.024 student_H(c,s)=0.975,0.975 intra(c,s)=0.0074,0.0080 res_ratio(c,s)=0.148,0.154
+[2026-07-22 09:46:17][INFO] [epoch  50] total=0.5627 ssl_z=0.0000 ssl_h=0.5431 proto=0.9759 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:17][INFO]   [diag  50] mean(g_c)=0.506 mean(g_s)=0.504 H(Pc)=3.451 H(Ps)=3.452 ||Mc Ms^T||_F=2.950 (norm=2.903) corr(Qc,Qs)=0.425 agree(Pc,Ps)=0.031 eff(Mc,Ms)=17.2,25.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.756,0.692 student_MI(c,s)=0.023,0.025 student_H(c,s)=0.974,0.975 intra(c,s)=0.0073,0.0079 res_ratio(c,s)=0.130,0.137
+[2026-07-22 09:46:17][INFO] [epoch  60] total=0.5516 ssl_z=0.0000 ssl_h=0.5321 proto=0.9736 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:17][INFO]   [diag  60] mean(g_c)=0.511 mean(g_s)=0.509 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.935 (norm=2.902) corr(Qc,Qs)=0.422 agree(Pc,Ps)=0.031 eff(Mc,Ms)=19.8,26.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.751,0.683 student_MI(c,s)=0.024,0.025 student_H(c,s)=0.974,0.975 intra(c,s)=0.0074,0.0079 res_ratio(c,s)=0.120,0.125
+[2026-07-22 09:46:17][INFO] [epoch  70] total=0.5069 ssl_z=0.0000 ssl_h=0.4876 proto=0.9655 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:17][INFO]   [diag  70] mean(g_c)=0.505 mean(g_s)=0.508 H(Pc)=3.451 H(Ps)=3.452 ||Mc Ms^T||_F=2.931 (norm=2.901) corr(Qc,Qs)=0.426 agree(Pc,Ps)=0.033 eff(Mc,Ms)=19.0,26.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.746,0.683 student_MI(c,s)=0.025,0.025 student_H(c,s)=0.973,0.975 intra(c,s)=0.0074,0.0080 res_ratio(c,s)=0.117,0.123
+[2026-07-22 09:46:17][INFO] [epoch  80] total=0.4820 ssl_z=0.0000 ssl_h=0.4628 proto=0.9604 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:17][INFO]   [diag  80] mean(g_c)=0.506 mean(g_s)=0.509 H(Pc)=3.451 H(Ps)=3.451 ||Mc Ms^T||_F=2.927 (norm=2.901) corr(Qc,Qs)=0.423 agree(Pc,Ps)=0.026 eff(Mc,Ms)=23.4,27.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.743,0.691 student_MI(c,s)=0.025,0.025 student_H(c,s)=0.973,0.974 intra(c,s)=0.0074,0.0080 res_ratio(c,s)=0.111,0.117
+[2026-07-22 09:46:17][INFO] [epoch  90] total=0.4310 ssl_z=0.0000 ssl_h=0.4118 proto=0.9560 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:17][INFO]   [diag  90] mean(g_c)=0.505 mean(g_s)=0.507 H(Pc)=3.450 H(Ps)=3.451 ||Mc Ms^T||_F=2.924 (norm=2.901) corr(Qc,Qs)=0.419 agree(Pc,Ps)=0.035 eff(Mc,Ms)=23.4,26.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.749,0.687 student_MI(c,s)=0.026,0.026 student_H(c,s)=0.973,0.974 intra(c,s)=0.0075,0.0081 res_ratio(c,s)=0.108,0.114
+[2026-07-22 09:46:17][INFO] [epoch 100] total=0.4181 ssl_z=0.0000 ssl_h=0.3991 proto=0.9515 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:17][INFO]   [diag 100] mean(g_c)=0.505 mean(g_s)=0.508 H(Pc)=3.450 H(Ps)=3.452 ||Mc Ms^T||_F=2.930 (norm=2.901) corr(Qc,Qs)=0.433 agree(Pc,Ps)=0.031 eff(Mc,Ms)=24.1,27.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.745,0.686 student_MI(c,s)=0.028,0.025 student_H(c,s)=0.971,0.975 intra(c,s)=0.0075,0.0080 res_ratio(c,s)=0.113,0.119
+[2026-07-22 09:46:17][INFO] [epoch 110] total=0.4231 ssl_z=0.0000 ssl_h=0.4040 proto=0.9518 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:17][INFO]   [diag 110] mean(g_c)=0.504 mean(g_s)=0.510 H(Pc)=3.450 H(Ps)=3.452 ||Mc Ms^T||_F=2.926 (norm=2.900) corr(Qc,Qs)=0.420 agree(Pc,Ps)=0.030 eff(Mc,Ms)=24.9,26.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.742,0.688 student_MI(c,s)=0.027,0.025 student_H(c,s)=0.972,0.975 intra(c,s)=0.0075,0.0081 res_ratio(c,s)=0.110,0.118
+[2026-07-22 09:46:17][INFO] [epoch 120] total=0.3710 ssl_z=0.0000 ssl_h=0.3520 proto=0.9482 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:17][INFO]   [diag 120] mean(g_c)=0.505 mean(g_s)=0.507 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.928 (norm=2.900) corr(Qc,Qs)=0.415 agree(Pc,Ps)=0.038 eff(Mc,Ms)=22.1,27.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.740,0.692 student_MI(c,s)=0.028,0.026 student_H(c,s)=0.970,0.974 intra(c,s)=0.0075,0.0081 res_ratio(c,s)=0.113,0.119
+[2026-07-22 09:46:17][INFO] [epoch 130] total=0.3603 ssl_z=0.0000 ssl_h=0.3415 proto=0.9435 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:17][INFO]   [diag 130] mean(g_c)=0.504 mean(g_s)=0.508 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.933 (norm=2.900) corr(Qc,Qs)=0.436 agree(Pc,Ps)=0.031 eff(Mc,Ms)=24.1,26.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.734,0.687 student_MI(c,s)=0.028,0.026 student_H(c,s)=0.970,0.974 intra(c,s)=0.0075,0.0081 res_ratio(c,s)=0.117,0.124
+[2026-07-22 09:46:18][INFO] [epoch 140] total=0.3583 ssl_z=0.0000 ssl_h=0.3395 proto=0.9438 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:18][INFO]   [diag 140] mean(g_c)=0.505 mean(g_s)=0.507 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.932 (norm=2.900) corr(Qc,Qs)=0.437 agree(Pc,Ps)=0.029 eff(Mc,Ms)=23.9,27.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.733,0.691 student_MI(c,s)=0.028,0.026 student_H(c,s)=0.971,0.974 intra(c,s)=0.0075,0.0081 res_ratio(c,s)=0.116,0.123
+[2026-07-22 09:46:18][INFO] [epoch 150] total=0.3597 ssl_z=0.0000 ssl_h=0.3409 proto=0.9394 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:18][INFO]   [diag 150] mean(g_c)=0.504 mean(g_s)=0.508 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.936 (norm=2.900) corr(Qc,Qs)=0.425 agree(Pc,Ps)=0.025 eff(Mc,Ms)=23.1,26.6 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.725,0.688 student_MI(c,s)=0.029,0.026 student_H(c,s)=0.970,0.973 intra(c,s)=0.0075,0.0081 res_ratio(c,s)=0.120,0.127
+[2026-07-22 09:46:18][INFO] [epoch 160] total=0.3710 ssl_z=0.0000 ssl_h=0.3522 proto=0.9362 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:18][INFO]   [diag 160] mean(g_c)=0.505 mean(g_s)=0.507 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.935 (norm=2.900) corr(Qc,Qs)=0.421 agree(Pc,Ps)=0.031 eff(Mc,Ms)=23.7,27.1 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.715,0.688 student_MI(c,s)=0.029,0.026 student_H(c,s)=0.970,0.974 intra(c,s)=0.0075,0.0081 res_ratio(c,s)=0.119,0.126
+[2026-07-22 09:46:18][INFO] [epoch 170] total=0.3449 ssl_z=0.0000 ssl_h=0.3262 proto=0.9371 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:18][INFO]   [diag 170] mean(g_c)=0.503 mean(g_s)=0.508 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.936 (norm=2.900) corr(Qc,Qs)=0.429 agree(Pc,Ps)=0.033 eff(Mc,Ms)=23.7,26.3 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.723,0.689 student_MI(c,s)=0.028,0.027 student_H(c,s)=0.971,0.973 intra(c,s)=0.0075,0.0081 res_ratio(c,s)=0.120,0.128
+[2026-07-22 09:46:18][INFO] [epoch 180] total=0.3584 ssl_z=0.0000 ssl_h=0.3397 proto=0.9389 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:18][INFO]   [diag 180] mean(g_c)=0.503 mean(g_s)=0.508 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.937 (norm=2.900) corr(Qc,Qs)=0.426 agree(Pc,Ps)=0.027 eff(Mc,Ms)=26.0,26.2 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.720,0.688 student_MI(c,s)=0.028,0.027 student_H(c,s)=0.971,0.973 intra(c,s)=0.0075,0.0081 res_ratio(c,s)=0.120,0.128
+[2026-07-22 09:46:18][INFO] [epoch 190] total=0.3410 ssl_z=0.0000 ssl_h=0.3223 proto=0.9335 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:18][INFO]   [diag 190] mean(g_c)=0.502 mean(g_s)=0.507 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.937 (norm=2.900) corr(Qc,Qs)=0.426 agree(Pc,Ps)=0.031 eff(Mc,Ms)=23.5,27.7 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.716,0.683 student_MI(c,s)=0.028,0.026 student_H(c,s)=0.970,0.974 intra(c,s)=0.0075,0.0081 res_ratio(c,s)=0.120,0.128
+[2026-07-22 09:46:18][INFO] [epoch 199] total=0.3422 ssl_z=0.0000 ssl_h=0.3235 proto=0.9337 remask=0.0000 orth=0.0000 bal=0.0000
+[2026-07-22 09:46:18][INFO]   [diag 199] mean(g_c)=0.501 mean(g_s)=0.507 H(Pc)=3.449 H(Ps)=3.451 ||Mc Ms^T||_F=2.937 (norm=2.900) corr(Qc,Qs)=0.436 agree(Pc,Ps)=0.034 eff(Mc,Ms)=23.9,26.8 sink_dev(c,s)=0.0000,0.0000 sink_Hm(c,s)=1.000,1.000 sink_Hq(c,s)=0.718,0.692 student_MI(c,s)=0.029,0.026 student_H(c,s)=0.969,0.973 intra(c,s)=0.0075,0.0081 res_ratio(c,s)=0.120,0.128
+[2026-07-22 09:46:18][INFO] [profile:training_optimization] status=complete wall=2.097s peak_cuda_allocated=576.00MiB peak_cuda_reserved=726.00MiB
+[2026-07-22 09:46:18][INFO] [profile:training] status=complete wall=2.099s peak_cuda_allocated=576.00MiB peak_cuda_reserved=726.00MiB
+[2026-07-22 09:46:18][INFO] pretraining finished (seed=127).
+[2026-07-22 09:46:18][INFO] saved loss+acc curve -> ./outputs/dq4_cora_base_seed127/loss_acc_curve.png
+[2026-07-22 09:46:18][INFO]   [eval-cache] computing node representations once for all downstream tasks
+[2026-07-22 09:46:18][INFO] [profile:inference] status=complete wall=0.002s peak_cuda_allocated=324.27MiB peak_cuda_reserved=352.00MiB
+[2026-07-22 09:46:18][INFO]   [eval-cache] ready; downstream tasks reuse the same keys=['Z', 'H', 'Rc', 'Rs', 'Pc', 'Ps'] protocol=exact_full_graph
+[2026-07-22 09:46:18][INFO] 
+=== Node Classification ===
+  val_accuracy             84.43  ± 2.22
+  val_macro_f1             82.80  ± 2.79
+  val_micro_f1             84.43  ± 2.22
+  test_accuracy            82.94  ± 0.94
+  test_macro_f1            81.72  ± 0.72
+  test_micro_f1            82.94  ± 0.94
+[2026-07-22 09:46:18][INFO] [profile:downstream/node_classification] status=complete wall=0.161s peak_cuda_allocated=93.28MiB peak_cuda_reserved=352.00MiB
+[2026-07-22 09:46:18][INFO] saved results -> ./outputs/dq4_cora_base_seed127/results_node_classification.json
+[2026-07-22 09:46:19][INFO] 
+=== Community Detection ===
+  acc                      71.57  ± 0.17
+  nmi                      53.38  ± 0.09
+  ari                      46.76  ± 0.23
+[2026-07-22 09:46:19][INFO] [profile:downstream/community_detection] status=complete wall=0.538s peak_cuda_allocated=78.28MiB peak_cuda_reserved=352.00MiB
+[2026-07-22 09:46:19][INFO] saved results -> ./outputs/dq4_cora_base_seed127/results_community_detection.json
+[2026-07-22 09:46:19][INFO] saved runtime profile -> ./outputs/dq4_cora_base_seed127/runtime_profile.json
+[2026-07-22 09:46:19][INFO] 
+=== Multi-seed summary  seeds=[123, 124, 125, 126, 127]  n=5 ===
+--- community_detection ---
+  acc                      71.08  ± 0.92  [min 69.28  max 71.85]
+  ari                      48.23  ± 1.71  [min 45.77  max 50.37]
+  nmi                      54.72  ± 1.07  [min 53.38  max 56.36]
+--- node_classification ---
+  test_accuracy            83.26  ± 0.16  [min 82.94  max 83.40]
+  test_macro_f1            81.86  ± 0.12  [min 81.72  max 82.01]
+  test_micro_f1            83.26  ± 0.16  [min 82.94  max 83.40]
+  val_accuracy             84.72  ± 0.46  [min 84.06  max 85.39]
+  val_macro_f1             83.15  ± 0.55  [min 82.24  max 83.71]
+  val_micro_f1             84.72  ± 0.46  [min 84.06  max 85.39]
+[2026-07-22 09:46:19][INFO] [profile:multi-seed/training] wall=2.132±0.104s n=5
+[2026-07-22 09:46:19][INFO] saved multi-seed summary -> ./outputs/dq4_cora_base/multi_seed_summary.json

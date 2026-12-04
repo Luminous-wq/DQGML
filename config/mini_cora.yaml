@@ -1,0 +1,97 @@
+# DQ4 Cora base configuration.
+#
+# There is no separate DQ4.py entry point in this repository.  "DQ4" denotes
+# DQ3.py's validated strict residual objective:
+#   L = L_BGRL(H) + lambda_proto * L_dual_Sinkhorn
+# Run directly with:
+#   python DQ3.py --config config/dq4_cora.yaml
+# The batch runner overrides `experiment` with a timestamped, condition-specific
+# name so different ablations and hyperparameter settings never share outputs.
+
+# Reproducibility: the five model seeds are 123..127.  Cora uses PyG's fixed
+# public Planetoid train/validation/test masks for every model seed.
+seed: 123
+seed_offsets: [0, 1, 2, 3, 4]
+device: cuda
+experiment: dq4_cora_base
+out_dir: ./outputs
+method: gmcl  # result JSON identity; the executable remains DQ3.py
+
+# Data and downstream protocol.
+dataset: cora
+data_root: ./data
+tasks: [node_classification, community_detection]
+force_random_split: true
+label_rate: 0.1  # fallback only; ignored while the public split is available
+eval_runs: 5     # node classification uses one public-split probe; CD uses 5 KMeans seeds
+eval_embedding: h
+kmeans_n_init: 20
+
+# Full-graph two-layer GCN encoder.
+encoder: gat
+num_features: null  # filled from the dataset
+hidden_dim: 256
+embed_dim: 128
+num_layers: 2
+dropout: 0.2
+
+# Dual balanced prototype memories.  K=32 is the center of the scripted
+# {16, 32, 64} sensitivity study.  Ten Sinkhorn iterations are inexpensive on
+# Cora and provide a better-balanced target than the historical 3-iteration
+# quick setting.
+prototype_num: 32
+prototype_init: random
+kmeans_iters: 100
+tau: 0.5
+student_tau: 0.2
+sinkhorn_epsilon: 0.05
+sinkhorn_iters: 10
+struct_query: highpass
+struct_multihop: 2
+struct_add_cc: false
+
+# Strict DQ4 residual single-H-head objective.  DQ3.py intentionally requires
+# remask/orth/balance to stay zero in residual mode, preventing a confounded
+# objective from being mislabeled as the DQ4 base model.
+fusion: residual
+lambda_ssl_h: 1.0
+lambda_proto: 0.02
+lambda_orth: 0.0
+lambda_balance: 0.0
+lambda_remask: 0.0
+remask_views: 4
+remask_rate: 0.3
+ema_beta: 0.996
+
+# Asymmetric graph/feature views.
+augment:
+  node_mask_rate: 0.0
+  edge_drop_rate: 0.2
+  feature_mask_rate: 0.2
+  view_b:
+    node_mask_rate: 0.0
+    edge_drop_rate: 0.1
+    feature_mask_rate: 0.1
+
+# Optimization.
+epochs: 200
+lr: 0.001
+weight_decay: 0.00001
+optimizer: adamw
+scheduler: cosine
+lr_step_size: 100
+lr_gamma: 0.5
+grad_clip: 1.0
+log_every: 10
+save_ckpt: true
+eval_every: 0
+
+# A zero batch size selects exact full-graph training/inference on this small
+# citation graph.  The remaining values document the fallback sampling shape.
+minibatch:
+  batch_size: 0
+  num_neighbors: [15, 10]
+  num_workers: 0
+  shuffle: true
+  eval_batch_size: 4096
+  eval_num_neighbors: [-1, -1]

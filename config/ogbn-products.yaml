@@ -1,0 +1,91 @@
+# DQ3 ogbn-products validated residual reference (5 epochs, one seed).
+#
+# This preset reproduces the stable two-term objective validated on 2026-07-19:
+#   L = L_BGRL(H) + 0.02 * L_dual-Sinkhorn
+# It is a reference/health configuration, not a guarantee of 80%+ accuracy.
+# Runtime and peak PyTorch CUDA memory are profiled automatically and written to
+# outputs/<experiment>_seed<seed>/runtime_profile.json.
+
+seed: 123
+seed_offsets: [0]
+device: cuda
+experiment: products-dq4-residual-e5
+out_dir: ./outputs
+method: gmcl
+
+# Data and frozen-embedding evaluation protocol.
+dataset: ogbn_products
+data_root: ./data
+label_rate: 0.1
+link_train_frac: 0.85
+tasks: [node_classification, community_detection]
+force_random_split: false
+eval_runs: 1  # quick reference; raise for final multi-run community statistics
+eval_embedding: h
+kmeans_n_init: 10
+
+# Two-layer sampled GCN used by the validated DQ3 run.
+encoder: gcn
+num_features: null
+hidden_dim: 256
+embed_dim: 128
+num_layers: 3
+dropout: 0.2
+node_emb_dim: 64
+
+# Dual balanced prototype memories.
+prototype_num: 32
+prototype_init: random
+kmeans_iters: 10
+tau: 0.5
+student_tau: 0.2
+sinkhorn_epsilon: 0.05
+sinkhorn_iters: 3
+struct_query: highpass
+struct_multihop: 2
+struct_add_cc: false
+
+# Strict residual single-H-head objective: exactly H-BGRL + dual Sinkhorn.
+fusion: residual
+lambda_ssl_h: 1.0
+lambda_proto: 0.02
+lambda_orth: 0.0
+lambda_balance: 0.0
+lambda_remask: 0.0
+remask_views: 4
+remask_rate: 0.3
+ema_beta: 0.99995
+
+# Validated asymmetric graph/feature augmentations.
+augment:
+  node_mask_rate: 0.0
+  edge_drop_rate: 0.15
+  feature_mask_rate: 0.2
+  view_b:
+    node_mask_rate: 0.0
+    edge_drop_rate: 0.05
+    feature_mask_rate: 0.1
+
+# Five epochs is the validated reference. Longer runs are separate candidates.
+epochs: 10
+lr: 0.0002
+weight_decay: 0.00001
+optimizer: adamw
+scheduler: cosine
+lr_step_size: 100
+lr_gamma: 0.5
+grad_clip: 1.0
+log_every: 1
+save_ckpt: true
+eval_every: 0
+
+# GPU-bounded NeighborLoader training and sampled/approximate CPU-stitched eval.
+minibatch:
+  batch_size: 1024
+  num_neighbors: [15, 10]
+  num_workers: 2
+  shuffle: true
+  eval_batch_size: 2048
+  eval_num_neighbors: [15, 10]
+  eval_full_neighbor_max_nodes: 100000
+  eval_safe_batch_size_cap: 2048

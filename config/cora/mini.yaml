@@ -1,0 +1,88 @@
+# =====================================================================
+# GMCL -- Memory-as-Feature-Generator configuration
+# =====================================================================
+# Override from the CLI with --cfg key=value (see train.py / evaluate.py).
+
+seed: 123
+seed_offsets: [0, 1, 2, 3, 4]
+device: cuda                 # cuda | cpu
+experiment: Z-Cora-gat-h-Last # name used for checkpoints / logs
+out_dir: ./outputs
+method: gmcl                # gmcl | grace | graphmae | graphmae2 | bgrl | mvgrl
+
+# ---- Data ----
+dataset: cora               # cora | citeseer | pubmed | dblp | acm | amazon_* | ogbn_*
+data_root: ./data
+label_rate: 0.1             # labelled fraction when no public split exists
+link_train_frac: 0.85
+
+# ---- Task ----
+task: node_classification   # used by train.py / evaluate.py
+tasks: node_classification, community_detection  # used by multi-task experimental entrypoints
+
+# ---- Encoder ----
+encoder: gat                # gcn | gat | gin | graphsage
+num_features: null          # auto-filled from dataset
+hidden_dim: 256
+embed_dim: 128
+num_layers: 2
+dropout: 0.3
+
+# Feature-less link-prediction datasets use a learnable node embedding in the
+# experimental large-graph models. The baseline implementations require x.
+node_emb_dim: 64
+
+# ---- Dual prototype memory ----
+prototype_num: 32
+prototype_init: kmeans      # random | kmeans
+kmeans_iters: 10
+tau: 0.3
+
+# ---- GMCL loss ----
+lambda_proto: 0.03
+lambda_orth: 0.005
+lambda_balance: 0.05
+lambda_ssl_h: 0.5
+lambda_remask: 0.0
+
+# ---- EMA target encoder ----
+ema_beta: 0.996
+
+# ---- Augmentation: two tensor views (online A / target B) ----
+augment:
+  node_mask_rate: 0.0
+  edge_drop_rate: 0.2
+  feature_mask_rate: 0.2
+  view_b:
+    node_mask_rate: 0.0
+    edge_drop_rate: 0.1
+    feature_mask_rate: 0.1
+
+# ---- Training ----
+epochs: 200
+lr: 0.001
+weight_decay: 0.00001
+optimizer: adam            # adam | adamw
+scheduler: none           # none | cosine | step
+lr_step_size: 100
+lr_gamma: 0.5
+grad_clip: 0.0
+
+# ---- Evaluation / reproducibility ----
+force_random_split: true
+eval_runs: 3
+log_every: 30
+save_ckpt: false
+eval_embedding: h           # h | z | concat
+
+# ---- Mini-batch (experimental large-graph entrypoints) ----
+minibatch:
+  batch_size: 0
+  num_neighbors: [15, 10, 5]
+  num_workers: 2
+  shuffle: true
+  eval_batch_size: 8192
+  eval_num_neighbors: [-1, -1, -1]
+
+tsne_sample_rate: 1.0
+tsne_perplexity: 50

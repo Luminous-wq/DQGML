@@ -1,0 +1,50 @@
+method: graphmae
+dataset: ogbn_products
+protocol: neighbor_sampled_approximate
+seed: 123
+device: cuda
+data_root: ./data
+out_dir: ./outputs
+experiment: products-graphmae-last
+tasks: [node_classification, community_detection]
+
+# NeighborLoader/GraphSAGE is a scalable approximation to the original
+# full/local-subgraph GraphMAE training, selected because it behaves correctly
+# under neighbor sampling. It is not a claim of reproducing the paper encoder.
+model:
+  encoder: graphsage
+  hidden_dim: 256
+  embed_dim: 256
+  num_layers: 3
+  dropout: 0.0
+
+method_cfg:
+  mask_rate: 0.5
+  replace_rate: 0.1
+  alpha: 3.0
+  decoder_layers: 1
+
+training:
+  epochs: 20
+  batch_size: 1024
+  num_neighbors: [15, 10, 5]
+  num_workers: 4
+  lr: 0.001
+  weight_decay: 0.00001
+  scheduler: cosine
+  grad_clip: 1.0
+
+evaluation:
+  mode: layerwise_exact
+  batch_size: 2048
+  num_neighbors: [15, 10, 5]
+  linear_probe_max_iter: 1000
+  linear_probe_Cs: [0.1, 1.0, 10.0]
+  community_runs: 1
+  kmeans_batch_size: 8192
+  kmeans_n_init: 3
+
+paper_reference:
+  target_accuracy_percent: 78.89
+  source: GraphMAE2 paper table
+  protocol_note: Context only; the PyG NeighborLoader/GraphSAGE lane is approximate and is not expected to match this number exactly.

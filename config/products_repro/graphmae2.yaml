@@ -1,0 +1,56 @@
+method: graphmae2
+dataset: ogbn_products
+protocol: neighbor_sampled_approximate
+seed: 123
+device: cuda
+data_root: ./data
+out_dir: ./outputs
+experiment: products-graphmae2-last
+tasks: [node_classification, community_detection]
+
+# This is the practical PyG lane. The 81.59 paper result instead uses the
+# official DGL GAT + 256-node local-clustering ego-graph pipeline; use the
+# separately pinned official launcher for that protocol.
+model:
+  encoder: graphsage
+  hidden_dim: 256
+  embed_dim: 256
+  num_layers: 3
+  dropout: 0.0
+
+method_cfg:
+  mask_rate: 0.5
+  remask_rate: 0.5
+  num_remasking: 3
+  alpha: 3.0
+  latent_weight: 5.0
+  decoder_layers: 1
+  projector_hidden_dim: 256
+  drop_edge_rate: 0.5
+  ema_beta: 0.996
+  ema_schedule: constant
+
+training:
+  epochs: 20
+  batch_size: 1024
+  num_neighbors: [15, 10, 5]
+  num_workers: 4
+  lr: 0.002
+  weight_decay: 0.04
+  scheduler: cosine
+  grad_clip: 3.0
+
+evaluation:
+  mode: layerwise_exact
+  batch_size: 2048
+  num_neighbors: [15, 10, 5]
+  linear_probe_max_iter: 1000
+  linear_probe_Cs: [0.1, 1.0, 10.0]
+  community_runs: 1
+  kmeans_batch_size: 8192
+  kmeans_n_init: 3
+
+paper_reference:
+  target_accuracy_percent: 81.59
+  source: Official GraphMAE2 README/table at commit bc473e8b750d6e90b7cba1c6bb20d858f617d90c
+  protocol_note: Achieved by the official DGL local-clustering protocol, not promised by this PyG adaptation.
